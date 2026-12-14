@@ -73,6 +73,6 @@ The script uses the Chrome that is already on your computer. Open `mockups/index
 - A blog post is a file in `content/blog/`. Its file name is its address.
 - A comparison is a file in `content/compare/`. The table, the lists and the questions come from its front matter.
 - A help article is a file in `content/help/`, with a `group` that says where it is listed.
-- A release is a file in `content/changelog/`. The Shellac app's release action writes it and pushes it to a `changelog/` branch, which `changelog-merge.yml` merges and deploys.
+- A release is a file in `content/changelog/`.
 
 The voice is plain and calm. Short sentences. No hype words. Say what the app does not do.
