@@ -43,8 +43,8 @@ timeout = "120s"
   # The source code. Leave empty to hide every "open source" mention and GitHub link.
   repoURL = "https://github.com/cloudmanic/shellac-swift"
 
-  # A privacy-friendly analytics script address. Leave empty for none.
-  analyticsScript = ""
+  # The Feasible analytics script for shellacapp.com. Leave empty for none.
+  analyticsScript = "https://cdn.feasible.lol/js/fs-vkofe5hkvsngp4fg.js"
 
   herdrCoreURL = "https://github.com/herdrdev/herdr-core"
   herdrURL = "https://herdr.dev/"
