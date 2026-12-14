@@ -8,7 +8,17 @@
 
 # shellacapp.com
 
-The website for [Shellac](https://shellacapp.com), the native Mac, iPhone and iPad app for terminals and coding agents. Shellac is made by [Cloudmanic Labs](https://cloudmanic.com), the people behind [Harbor](https://harbor.my).
+The website for [Shellac](https://shellacapp.com), the native Mac, iPhone and iPad app for terminals and coding agents. The app's code is at [cloudmanic/shellac-swift](https://github.com/cloudmanic/shellac-swift).
+
+## Sponsored by Harbor
+
+Shellac is sponsored by [Harbor](https://harbor.my/?utm_source=shellacapp&utm_medium=referral&utm_campaign=oss-sponsorship&utm_content=github-site-readme), the private notes app you own for life. Harbor makes Shellac possible, and is the reason it is free and open source.
+
+We build Harbor in Shellac every day. If you like how Shellac feels, [give Harbor a try](https://harbor.my/?utm_source=shellacapp&utm_medium=referral&utm_campaign=oss-sponsorship&utm_content=github-site-readme-try).
+
+Both are made by [Cloudmanic Labs](https://cloudmanic.com).
+
+## About this site
 
 The site is built with [Hugo](https://gohugo.io) and [Tailwind CSS](https://tailwindcss.com), and is hosted on GitHub Pages. Every push to `main` deploys it.
 
