@@ -1,0 +1,25 @@
+{{- /*
+  harbor-bar.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  The thin bar at the very top. Shellac is free; this bar says who pays for it.
+*/ -}}
+{{- $open := cond (ne site.Params.repoURL "") "free and open source" "free" -}}
+<div class="bg-walnut-deep text-gloss/90">
+  <a href="{{ partial "harbor-url.html" "top-bar" }}" class="group wrap flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 py-2 text-center text-[13px] leading-snug" aria-label="Shellac is brought to you by Harbor, the private notes app you own for life. Visit Harbor.">
+    <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+      {{ partial "icon.html" (dict "name" "anchor" "class" "h-[15px] w-[15px] text-maple" "stroke" 1.9) }}
+      <span class="hidden sm:inline">Shellac is {{ $open }}, brought to you by</span>
+      <span class="sm:hidden">Brought to you by</span>
+      <span class="font-semibold text-maple underline-offset-4 group-hover:underline">Harbor</span>
+    </span>
+    <span class="whitespace-nowrap text-gloss/70">
+      <span class="hidden sm:inline">— the private notes app you own for life.</span>
+      <span class="sm:hidden">— notes you own for life</span>
+      <span class="inline-block transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+    </span>
+  </a>
+</div>

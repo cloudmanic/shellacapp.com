@@ -1,0 +1,29 @@
+{{- /*
+  letter.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  The "why" page. It is set like a letter on paper, signed at the bottom.
+*/ -}}
+{{ define "main" }}
+<article class="relative overflow-hidden bg-paper pb-24 sm:pb-32">
+  <div class="wrap-narrow pt-16 sm:pt-24">
+    <p class="eyebrow reveal text-amber-deep">{{ .Params.eyebrow | default "A letter" }}</p>
+    <h1 class="display reveal mt-5 text-garnet">{{ .Params.headline | default .Title }}</h1>
+  </div>
+  <div class="wrap-narrow mt-12">
+    <div class="letter reveal">{{ .Content }}</div>
+    <div class="reveal mt-12 flex items-center gap-4">
+      {{ partial "img.html" (dict "src" "images/icon.png" "alt" "" "class" "app-icon h-14 w-14" "widths" (slice 112 224) "sizes" "56px") }}
+      <div>
+        <p class="font-serif text-[22px] italic text-garnet">{{ .Params.signed | default site.Params.author }}</p>
+        <p class="text-[15px] text-ink-soft">{{ .Params.signedRole | default "Cloudmanic Labs. Newberg, Oregon." }}</p>
+      </div>
+    </div>
+    <div class="reveal mt-16">{{ partial "harbor-card.html" "why-card" }}</div>
+  </div>
+</article>
+{{ partial "close.html" (dict "spot" "why-close" "title" "Try it. It's free.") }}
+{{ end }}

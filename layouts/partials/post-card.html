@@ -1,0 +1,19 @@
+{{- /*
+  post-card.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  One blog post as a card with its photo. Call it with the post's page.
+*/ -}}
+<a class="card group flex flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1" href="{{ .RelPermalink }}">
+  <div class="aspect-[16/9] overflow-hidden bg-walnut">
+    {{ partial "img.html" (dict "src" (printf "images/photos/%s.jpg" (.Params.cover | default "maple")) "alt" (.Params.coverAlt | default "") "class" "h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" "fill" "960x540" "sizes" "(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw" "widths" (slice 480 960)) }}
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    <p class="text-[13px] font-medium text-ink-soft"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> · {{ .ReadingTime }} min read</p>
+    <h2 class="mt-2 text-[21px] font-semibold leading-snug tracking-tight text-garnet">{{ .Title }}</h2>
+    <p class="mt-2 flex-1 text-[16px] leading-relaxed text-ink-soft">{{ .Params.description | truncate 150 }}</p>
+  </div>
+</a>

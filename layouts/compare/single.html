@@ -1,0 +1,81 @@
+{{- /*
+  single.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  One comparison: the short answer, who should pick which, a table, the longer story and
+  the questions people ask.
+*/ -}}
+{{ define "main" }}
+{{- $them := .Params.competitor }}
+<article class="bg-paper pb-24 sm:pb-32">
+  {{ partial "page-head.html" (dict "crumbs" (slice (slice "Compare" "/compare/")) "eyebrow" .Params.category "title" .Title) }}
+  <div class="wrap mt-8">
+    <div class="reveal max-w-3xl">
+      <p class="lede text-ink">{{ .Params.verdict }}</p>
+      <p class="mt-4 text-[14px] text-ink-soft">Facts checked on {{ (time .Params.checked).Format "January 2, 2006" }}. Tools change. If we got something wrong, <a class="font-semibold text-ruby underline decoration-ruby/30 underline-offset-4" href="/contact/">tell us</a> and we'll fix it.</p>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-2">
+      <div class="reveal rounded-[1.75rem] bg-maple/[0.16] p-8 ring-1 ring-inset ring-maple/40">
+        <div class="flex items-center gap-3">
+          {{ partial "img.html" (dict "src" "images/icon.png" "alt" "" "class" "h-9 w-9 rounded-[9px]" "widths" (slice 72 144) "sizes" "36px") }}
+          <h2 class="text-[21px] font-bold tracking-tight text-garnet">Pick Shellac if</h2>
+        </div>
+        <ul class="mt-5 space-y-3 text-[17px] text-ink">
+          {{- range .Params.pickUs }}
+          <li class="flex gap-3"><span class="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-garnet text-maple-light">{{ partial "icon.html" (dict "name" "check" "class" "h-3 w-3" "stroke" 3) }}</span><span>{{ . | markdownify }}</span></li>
+          {{- end }}
+        </ul>
+      </div>
+      <div class="card reveal p-8" style="--reveal-delay:.08s">
+        <h2 class="text-[21px] font-bold tracking-tight text-garnet">Pick {{ $them }} if</h2>
+        <ul class="mt-5 space-y-3 text-[17px] text-ink">
+          {{- range .Params.pickThem }}
+          <li class="flex gap-3"><span class="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-garnet/[0.08] text-garnet">{{ partial "icon.html" (dict "name" "check" "class" "h-3 w-3" "stroke" 3) }}</span><span>{{ . | markdownify }}</span></li>
+          {{- end }}
+        </ul>
+        {{- with .Params.competitorURL }}<p class="mt-6 text-[15px]"><a class="font-semibold text-ruby underline decoration-ruby/30 underline-offset-4" href="{{ . }}" rel="noopener">Visit {{ $them }}</a></p>{{ end }}
+      </div>
+    </div>
+
+    <div class="reveal mt-16">
+      <h2 class="title text-garnet">Side by side</h2>
+      <div class="card mt-6 overflow-x-auto">
+        <table class="compare-table w-full min-w-[640px] text-[16px]">
+          <thead><tr><th scope="col" class="w-[26%]"><span class="sr-only">What</span></th><th scope="col" class="w-[37%]">Shellac</th><th scope="col" class="w-[37%]">{{ $them }}</th></tr></thead>
+          <tbody>
+            {{- range .Params.rows }}
+            <tr><th scope="row">{{ .what }}</th><td>{{ .shellac | markdownify }}</td><td>{{ .them | markdownify }}</td></tr>
+            {{- end }}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap-narrow mt-16">
+    <div class="prose-shellac prose reveal">{{ .Content }}</div>
+    {{- with .Params.faq }}
+    <h2 class="title mt-16 text-garnet">Questions people ask</h2>
+    <div class="mt-6">{{ partial "faq.html" . }}</div>
+    {{- end }}
+  </div>
+
+  <div class="wrap mt-20">
+    <h2 class="eyebrow text-ink-soft">More comparisons</h2>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {{- range first 4 (where .CurrentSection.Pages.ByWeight "RelPermalink" "ne" .RelPermalink) }}
+      <a class="card block p-6 transition-transform duration-300 hover:-translate-y-0.5" href="{{ .RelPermalink }}">
+        <p class="text-[13px] font-semibold uppercase tracking-wider text-amber-deep">{{ .Params.category }}</p>
+        <p class="mt-2 text-[19px] font-semibold tracking-tight text-garnet">Shellac vs {{ .Params.competitor }}</p>
+      </a>
+      {{- end }}
+    </div>
+    <div class="reveal mt-16">{{ partial "harbor-card.html" (printf "compare-%s" .File.ContentBaseName) }}</div>
+  </div>
+</article>
+{{ partial "close.html" (dict "spot" "compare-close" "title" "The best way to compare is to try it." "text" "Shellac is free. Give it ten minutes and one machine.") }}
+{{ end }}

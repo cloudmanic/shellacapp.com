@@ -1,0 +1,123 @@
+# hugo.toml
+# shellacapp.com
+#
+# Created on 2026-12-13.
+# Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+#
+# Site settings. Links that change over time (downloads, the contact form) live in [params]
+# so a copy edit never has to touch a template.
+
+baseURL = "https://shellacapp.com/"
+locale = "en-us"
+title = "Shellac"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+timeout = "120s"
+
+[pagination]
+  pagerSize = 12
+
+[params]
+  # The one-line description used when a page has none of its own.
+  description = "Shellac is a calm, native Mac and iPhone app for every terminal and coding agent you run, on every machine. A client for Herdr Core. Free."
+  tagline = "The finish coat for your shells."
+  email = "help@shellacapp.com"
+
+  # The name under blog posts and the letter. A post can set its own "author".
+  author = "The Shellac team"
+  version = "0.1.0"
+  minMacOS = "14"
+
+  # Where the Mac download lives. While this is empty, the download buttons open a short
+  # "almost ready" note instead of a broken link.
+  macDownloadURL = ""
+
+  # The App Store address. While this is empty, the iPhone and iPad buttons open the
+  # "in review" note.
+  iosAppStoreURL = ""
+
+  # Where the contact form posts. While this is empty, the form opens the visitor's own
+  # mail program with the message filled in.
+  contactEndpoint = ""
+
+  # The source code. Leave empty to hide every "open source" mention and GitHub link.
+  repoURL = "https://github.com/cloudmanic/shellac-swift"
+
+  # A privacy-friendly analytics script address. Leave empty for none.
+  analyticsScript = ""
+
+  herdrCoreURL = "https://github.com/herdrdev/herdr-core"
+  herdrURL = "https://herdr.dev/"
+  harborURL = "https://harbor.my/"
+  cloudmanicURL = "https://cloudmanic.com/"
+  # The picture for shared links when assets/images/shots/og.png is missing.
+  social = "/images/icons/icon-512.png"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    noClasses = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+# A plain-text map of the site for AI assistants, served at /llms.txt.
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["HTML", "RSS", "llms"]
+  section = ["HTML", "RSS"]
+
+[sitemap]
+  changefreq = "weekly"
+  priority = 0.5
+
+[services.rss]
+  limit = 30
+
+[permalinks]
+  [permalinks.page]
+    blog = "/blog/:contentbasename/"
+
+[build]
+  [build.buildStats]
+    enable = true
+  [[build.cachebusters]]
+    source = 'assets/notwatching/hugo_stats\.json'
+    target = 'css'
+
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    disableWatch = true
+    source = "hugo_stats.json"
+    target = "assets/notwatching/hugo_stats.json"
+
+[menus]
+  [[menus.main]]
+    name = "Features"
+    pageRef = "/features"
+    weight = 10
+  [[menus.main]]
+    name = "Herdr Core"
+    pageRef = "/herdr-core"
+    weight = 20
+  [[menus.main]]
+    name = "Compare"
+    pageRef = "/compare"
+    weight = 30
+  [[menus.main]]
+    name = "Shop notes"
+    pageRef = "/blog"
+    weight = 40
+  [[menus.main]]
+    name = "Help"
+    pageRef = "/help"
+    weight = 50

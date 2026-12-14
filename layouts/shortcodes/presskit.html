@@ -1,0 +1,20 @@
+{{- /*
+  presskit.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  A grid of product pictures for the press page. Each one links to its full-size file.
+  Use it as: presskit "mac-main" "mac-chat-s" …
+*/ -}}
+<div class="not-prose my-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+  {{- range .Params }}
+  {{- with resources.Get (printf "images/shots/%s.png" .) }}
+  <a class="group block rounded-2xl bg-gloss p-4 ring-1 ring-inset ring-garnet/[0.06] transition-colors hover:bg-maple/20" href="{{ .RelPermalink }}" download>
+    <div class="flex aspect-[4/3] items-center justify-center">{{ partial "img.html" (dict "src" (printf "images/shots/%s.png" (path.BaseName .Name)) "alt" "" "class" "max-h-full w-auto object-contain shot-soft !w-auto" "sizes" "220px" "widths" (slice 240 480)) }}</div>
+    <p class="mt-3 text-center text-[13px] font-semibold text-garnet">{{ path.BaseName .Name }}.png <span class="font-normal text-ink-soft">· {{ .Width }}×{{ .Height }}</span></p>
+  </a>
+  {{- end }}
+  {{- end }}
+</div>

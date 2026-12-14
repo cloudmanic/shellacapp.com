@@ -1,0 +1,26 @@
+{{- /*
+  404.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  Shown when a page does not exist.
+*/ -}}
+{{ define "main" }}
+<section class="relative isolate overflow-hidden bg-walnut-deep text-gloss">
+  <div class="absolute inset-0 -z-10" aria-hidden="true">
+    {{ partial "img.html" (dict "src" "images/photos/shavings.jpg" "alt" "" "class" "h-full w-full object-cover" "sizes" "100vw" "widths" (slice 800 1536) "eager" true) }}
+    <div class="absolute inset-0 bg-gradient-to-r from-walnut-deep via-walnut-deep/85 to-walnut-deep/30"></div>
+  </div>
+  <div class="wrap py-32 sm:py-48">
+    <p class="eyebrow text-maple">404</p>
+    <h1 class="display mt-5 max-w-2xl text-gloss">This board was never cut.</h1>
+    <p class="lede mt-6 max-w-lg text-gloss/75">The page you asked for isn't here. It may have moved, or it may never have been made.</p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a class="btn btn-amber" href="/">Back to the shop</a>
+      <a class="btn btn-quiet-dark" href="/help/">Look in the help pages</a>
+    </div>
+  </div>
+</section>
+{{ end }}

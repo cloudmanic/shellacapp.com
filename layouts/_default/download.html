@@ -1,0 +1,83 @@
+{{- /*
+  download.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  The download page: the Mac app, the iPhone and iPad app, what you need, and the first
+  three steps.
+*/ -}}
+{{ define "main" }}
+<section class="bg-paper">
+  <div class="wrap pt-14 text-center sm:pt-20">
+    {{ partial "img.html" (dict "src" "images/icon.png" "alt" "The Shellac icon" "class" "app-icon reveal mx-auto h-28 w-28" "widths" (slice 224 448) "sizes" "112px" "eager" true) }}
+    <h1 class="display reveal mx-auto mt-8 max-w-3xl text-garnet">{{ .Params.headline | default "Get Shellac." }}</h1>
+    <p class="lede reveal mx-auto mt-5 max-w-xl text-ink-soft">{{ .Params.lede }}</p>
+  </div>
+  <div class="wrap mt-12 grid gap-5 pb-8 md:grid-cols-2">
+    <div class="card reveal flex flex-col p-8 sm:p-10">
+      <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-maple/25 text-garnet">{{ partial "icon.html" (dict "name" "mac" "class" "h-6 w-6") }}</span>
+      <h2 class="title mt-5 text-garnet">Shellac for Mac</h2>
+      <p class="mt-2 flex-1 text-[17px] leading-relaxed text-ink-soft">Version {{ site.Params.version }}. Needs macOS {{ site.Params.minMacOS }} or later. After the first download, it updates itself.</p>
+      <div class="mt-7">
+        {{- with site.Params.macDownloadURL }}
+        <a class="btn btn-garnet" href="{{ . }}" data-event="Download Mac" data-spot="download-page">{{ partial "icon.html" (dict "name" "download" "class" "h-[18px] w-[18px]" "stroke" 2) }}Download for Mac</a>
+        {{- else }}
+        <button type="button" class="btn btn-garnet" data-note="mac" data-event="Download Mac" data-spot="download-page">{{ partial "icon.html" (dict "name" "download" "class" "h-[18px] w-[18px]" "stroke" 2) }}Download for Mac</button>
+        {{- end }}
+      </div>
+      <p class="mt-4 text-[14px] text-ink-soft">Free. No account. No license key.</p>
+    </div>
+    <div class="card reveal flex flex-col p-8 sm:p-10" style="--reveal-delay:.08s">
+      <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-maple/25 text-garnet">{{ partial "icon.html" (dict "name" "phone" "class" "h-6 w-6") }}</span>
+      <h2 class="title mt-5 text-garnet">Shellac for iPhone and iPad</h2>
+      <p class="mt-2 flex-1 text-[17px] leading-relaxed text-ink-soft">Needs iOS 17 or iPadOS 17 or later. It also fits the two screens of an iPhone Duo. {{ if not site.Params.iosAppStoreURL }}It is with Apple for App Store review and will be out shortly.{{ end }}</p>
+      <div class="mt-7">
+        {{- with site.Params.iosAppStoreURL }}
+        <a class="btn btn-quiet" href="{{ . }}" data-event="Get iPhone" data-spot="download-page">{{ partial "icon.html" (dict "name" "phone" "class" "h-[18px] w-[18px]" "stroke" 2) }}Get it on the App Store</a>
+        {{- else }}
+        <button type="button" class="btn btn-quiet" data-note="ios" data-event="Get iPhone" data-spot="download-page">{{ partial "icon.html" (dict "name" "phone" "class" "h-[18px] w-[18px]" "stroke" 2) }}Get it for iPhone and iPad</button>
+        {{- end }}
+      </div>
+      <p class="mt-4 text-[14px] text-ink-soft">Free. Your machines arrive through your own iCloud.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-paper">
+  <div class="wrap py-20 sm:py-28">
+    <h2 class="headline reveal max-w-2xl text-garnet">Three steps. About two minutes.</h2>
+    <ol class="mt-12 grid gap-5 md:grid-cols-3">
+      {{- range $i, $s := .Params.steps }}
+      <li class="reveal rounded-[1.75rem] bg-gloss p-8 ring-1 ring-inset ring-garnet/[0.06]" style="--reveal-delay:{{ mul $i 0.07 }}s">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-garnet text-[17px] font-bold text-maple-light">{{ add $i 1 }}</span>
+        <h3 class="mt-5 text-[22px] font-semibold tracking-tight text-garnet">{{ $s.title }}</h3>
+        <p class="mt-2 text-[17px] leading-relaxed text-ink-soft">{{ $s.text | markdownify }}</p>
+      </li>
+      {{- end }}
+    </ol>
+    <div class="mt-16 grid gap-12 lg:grid-cols-2">
+      <div class="reveal">
+        <h2 class="title text-garnet">What you need</h2>
+        <ul class="mt-5 space-y-3 text-[17px] text-ink">
+          {{- range .Params.needs }}
+          <li class="flex gap-3"><span class="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-maple/30 text-garnet">{{ partial "icon.html" (dict "name" "check" "class" "h-3 w-3" "stroke" 3) }}</span><span>{{ . | markdownify }}</span></li>
+          {{- end }}
+        </ul>
+      </div>
+      <div class="reveal prose-shellac prose">{{ .Content }}</div>
+    </div>
+  </div>
+</section>
+
+{{- with .Params.faq }}
+<section class="surface-gloss border-t border-garnet/[0.06]">
+  <div class="wrap-narrow py-20 sm:py-28">
+    <h2 class="headline reveal text-center text-garnet">Before you download.</h2>
+    <div class="reveal mt-10">{{ partial "faq.html" . }}</div>
+    <div class="reveal mt-14">{{ partial "harbor-card.html" "download" }}</div>
+  </div>
+</section>
+{{- end }}
+{{ end }}

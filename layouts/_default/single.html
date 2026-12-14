@@ -1,0 +1,25 @@
+{{- /*
+  single.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  A plain page of words, such as About or Privacy.
+*/ -}}
+{{ define "main" }}
+<article class="bg-paper pb-24 sm:pb-32">
+  {{ partial "page-head.html" (dict "eyebrow" .Params.eyebrow "title" (.Params.headline | default .Title) "lede" .Params.lede "narrow" true) }}
+  <div class="wrap-narrow mt-10">
+    <div class="prose-shellac prose reveal">{{ .Content }}</div>
+    {{- with .Params.faq }}
+    <h2 class="title mt-16 text-garnet">Questions</h2>
+    <div class="mt-6">{{ partial "faq.html" . }}</div>
+    {{- end }}
+    {{- if not .Params.noHarbor }}
+    <div class="reveal mt-16">{{ partial "harbor-card.html" (printf "page-%s" (.File.ContentBaseName | default "x")) }}</div>
+    {{- end }}
+  </div>
+</article>
+{{ partial "close.html" (dict "spot" "page-close") }}
+{{ end }}

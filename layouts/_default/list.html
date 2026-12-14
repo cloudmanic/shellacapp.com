@@ -1,0 +1,23 @@
+{{- /*
+  list.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  A plain list of the pages in a section, for any section without its own design.
+*/ -}}
+{{ define "main" }}
+<section class="bg-paper pb-24 sm:pb-32">
+  {{ partial "page-head.html" (dict "eyebrow" .Params.eyebrow "title" (.Params.headline | default .Title) "lede" .Params.lede) }}
+  <div class="wrap mt-12 grid gap-5 md:grid-cols-2">
+    {{- range .Pages }}
+    <a class="card reveal block p-7 transition-transform duration-300 hover:-translate-y-0.5" href="{{ .RelPermalink }}">
+      <h2 class="text-[21px] font-semibold tracking-tight text-garnet">{{ .Title }}</h2>
+      <p class="mt-2 text-[16px] leading-relaxed text-ink-soft">{{ .Params.description }}</p>
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{ partial "close.html" (dict "spot" "list-close") }}
+{{ end }}

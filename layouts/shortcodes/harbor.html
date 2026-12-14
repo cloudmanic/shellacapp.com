@@ -1,0 +1,11 @@
+{{- /*
+  harbor.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  A link to Harbor from inside a page of words, with the tracking tags added. Use it as:
+  harbor "spot-name" "link text".
+*/ -}}
+<a href="{{ partial "harbor-url.html" (.Get 0) }}">{{ .Get 1 | default "Harbor" }}</a>

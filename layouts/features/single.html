@@ -1,0 +1,86 @@
+{{- /*
+  single.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  One feature, in full: the headline, the picture, the parts, the fine print and the
+  questions people ask about it.
+*/ -}}
+{{ define "main" }}
+<article>
+  <section class="relative overflow-hidden bg-paper">
+    <div class="wrap pt-14 text-center sm:pt-20">
+      <nav aria-label="Breadcrumb" class="reveal text-[14px] text-ink-soft"><a class="hover:text-ruby" href="/features/">Features</a> <span class="text-ink-soft/40" aria-hidden="true">/</span> {{ .Title }}</nav>
+      <h1 class="mt-6">
+        <span class="eyebrow reveal block text-amber-deep">{{ .Params.eyebrow | default .Title }}</span>
+        <span class="display reveal mt-4 block text-garnet">{{ .Params.headline }}</span>
+      </h1>
+      <p class="lede reveal mx-auto mt-6 max-w-2xl text-ink-soft">{{ .Params.lede | markdownify }}</p>
+      <div class="reveal mt-9">{{ partial "buttons.html" (dict "spot" (printf "feature-%s" .File.ContentBaseName)) }}</div>
+    </div>
+    <div class="relative mt-14 sm:mt-16">
+      <div class="absolute inset-x-0 bottom-0 top-[40%] surface-maple" aria-hidden="true"></div>
+      <div class="wrap relative pb-16 sm:pb-20">
+        <div class="reveal mx-auto {{ if .Params.phone }}grid max-w-3xl grid-cols-3 items-end gap-4 sm:gap-10{{ else }}max-w-[1040px]{{ end }}">
+          {{- if .Params.phone }}
+            {{- range .Params.phone }}
+            <div>{{ partial "img.html" (dict "src" (printf "images/shots/%s.png" .shot) "alt" .alt "class" "shot" "sizes" "(min-width: 768px) 230px, 30vw" "widths" (slice 240 480 804) "eager" true) }}</div>
+            {{- end }}
+          {{- else }}
+            {{ partial "img.html" (dict "src" (printf "images/shots/%s.png" (.Params.heroShot | default .Params.shot)) "alt" .Params.shotAlt "class" "shot" "sizes" "(min-width: 1100px) 1040px, 94vw" "eager" true) }}
+          {{- end }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{- with .Params.blocks }}
+  <section class="bg-paper">
+    <div class="wrap grid gap-x-12 gap-y-14 py-20 sm:py-28 md:grid-cols-2 lg:grid-cols-3">
+      {{- range $i, $b := . }}
+      <div class="reveal" style="--reveal-delay:{{ mul (mod $i 3) 0.06 }}s">
+        {{- with $b.icon }}<span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-maple/25 text-garnet">{{ partial "icon.html" (dict "name" . "class" "h-6 w-6") }}</span>{{ end }}
+        <h2 class="mt-5 text-[22px] font-semibold tracking-tight text-garnet">{{ $b.title }}</h2>
+        <p class="mt-2 text-[17px] leading-relaxed text-ink-soft">{{ $b.text | markdownify }}</p>
+      </div>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- if .Content }}
+  <section class="surface-gloss border-y border-garnet/[0.06]">
+    <div class="wrap-narrow py-20 sm:py-28">
+      <div class="prose-shellac prose reveal">{{ .Content }}</div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with .Params.faq }}
+  <section class="bg-paper">
+    <div class="wrap-narrow py-20 sm:py-28">
+      <h2 class="headline reveal text-center text-garnet">Fair questions.</h2>
+      <div class="reveal mt-10">{{ partial "faq.html" . }}</div>
+    </div>
+  </section>
+  {{- end }}
+
+  <section class="bg-paper">
+    <div class="wrap pb-24 sm:pb-32">
+      <h2 class="eyebrow text-ink-soft">More of Shellac</h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {{- range first 4 (where .CurrentSection.Pages.ByWeight "RelPermalink" "ne" .RelPermalink | shuffle) }}
+        <a class="card block p-6 transition-transform duration-300 hover:-translate-y-0.5" href="{{ .RelPermalink }}">
+          <p class="text-[13px] font-semibold uppercase tracking-wider text-amber-deep">{{ .Title }}</p>
+          <p class="mt-2 text-[19px] font-semibold leading-snug tracking-tight text-garnet">{{ .Params.headline }}</p>
+        </a>
+        {{- end }}
+      </div>
+      <div class="reveal mt-16">{{ partial "harbor-card.html" (printf "feature-%s" .File.ContentBaseName) }}</div>
+    </div>
+  </section>
+</article>
+{{ partial "close.html" (dict "spot" "feature-close") }}
+{{ end }}

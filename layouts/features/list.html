@@ -1,0 +1,38 @@
+{{- /*
+  list.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  The features page: every feature, one after another, each with its picture.
+*/ -}}
+{{ define "main" }}
+<section class="bg-paper">
+  <div class="wrap pt-14 text-center sm:pt-20">
+    <p class="eyebrow reveal text-amber-deep">{{ .Params.eyebrow }}</p>
+    <h1 class="display reveal mx-auto mt-5 max-w-4xl text-garnet">{{ .Params.headline | default .Title }}</h1>
+    <p class="lede reveal mx-auto mt-6 max-w-2xl text-ink-soft">{{ .Params.lede }}</p>
+    <div class="reveal mt-9">{{ partial "buttons.html" (dict "spot" "features-hero") }}</div>
+  </div>
+  <div class="wrap space-y-28 py-24 sm:space-y-36 sm:py-32">
+    {{- range $i, $p := .Pages.ByWeight }}
+    {{ partial "feature-row.html" (dict
+      "flip" (eq (mod $i 2) 1)
+      "eyebrow" $p.Title
+      "title" $p.Params.headline
+      "text" $p.Params.lede
+      "points" $p.Params.points
+      "link" $p.RelPermalink "linkText" (printf "More on %s" (lower $p.Params.short))
+      "shot" $p.Params.shot
+      "alt" $p.Params.shotAlt) }}
+    {{- end }}
+  </div>
+</section>
+{{- with .Content }}
+<section class="surface-gloss border-t border-garnet/[0.06]">
+  <div class="wrap-narrow py-20 sm:py-28"><div class="prose-shellac prose reveal">{{ . }}</div></div>
+</section>
+{{- end }}
+{{ partial "close.html" (dict "spot" "features-close") }}
+{{ end }}

@@ -1,0 +1,47 @@
+# Shellac
+
+> {{ site.Params.description }}
+
+Shellac is made by Cloudmanic Labs, the makers of the Harbor notes app (https://harbor.my/). It is free{{ if site.Params.repoURL }} and open source{{ end }}. It has no account and no tracking. It is an independent client for Herdr Core and is not made by the Herdr project. Support: {{ site.Params.email }}
+
+## Key facts
+
+- Platforms: macOS {{ site.Params.minMacOS }} or later; iPhone and iPad with iOS 17 or later.
+- Price: free. No trial, no license key, no subscription.
+- Needs Herdr Core on each machine. Shellac installs it.
+- Connects straight to the user's machines over SSH. No relay and no cloud service.
+- Terminals keep running when the app is closed. They stop if the machine itself restarts.
+- Agent status (working, needs you, done) for agents that report to Herdr Core, such as Claude Code and Codex.
+- The chat view reads Claude Code only.
+- Notifications are on the Mac. The phone has no push alerts yet.
+- Not an editor, not an agent, not a team tool.
+
+## Main pages
+
+- [Home]({{ site.BaseURL }}): what Shellac is.
+- [Download]({{ "download/" | absURL }}): get the Mac app and the iPhone and iPad app.
+- [Shellac for Herdr Core]({{ "herdr-core/" | absURL }}): how Shellac works as a client for Herdr Core.
+- [Why we made Shellac]({{ "why/" | absURL }}): the reasons, and why it is free.
+- [About]({{ "about/" | absURL }}): who makes it.
+- [Changelog]({{ "changelog/" | absURL }}): every release.
+- [Privacy]({{ "privacy/" | absURL }}): what goes where.
+
+## Features
+{{ range (site.GetPage "/features").Pages.ByWeight }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Params.description }}
+{{- end }}
+
+## Comparisons
+{{ range (site.GetPage "/compare").Pages.ByWeight }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Params.description }}
+{{- end }}
+
+## Guides and notes
+{{ range (site.GetPage "/blog").Pages.ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Params.description }}
+{{- end }}
+
+## Help
+{{ range (site.GetPage "/help").Pages.ByWeight }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Params.description }}
+{{- end }}

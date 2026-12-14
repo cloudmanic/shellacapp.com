@@ -1,0 +1,24 @@
+{{- /*
+  page-head.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  The top of an inside page. Call it with eyebrow, title, lede, and optionally "crumbs"
+  (a list of [name, link] pairs) and "narrow" for a reading-width column.
+*/ -}}
+<header class="{{ if .narrow }}wrap-narrow{{ else }}wrap{{ end }} pt-14 sm:pt-20">
+  {{- with .crumbs }}
+  <nav aria-label="Breadcrumb" class="reveal mb-6 text-[14px] text-ink-soft">
+    <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+      {{- range . }}
+      <li class="flex items-center gap-2"><a class="hover:text-ruby" href="{{ index . 1 }}">{{ index . 0 }}</a><span aria-hidden="true" class="text-ink-soft/40">/</span></li>
+      {{- end }}
+    </ol>
+  </nav>
+  {{- end }}
+  {{- with .eyebrow }}<p class="eyebrow reveal text-amber-deep">{{ . }}</p>{{ end }}
+  <h1 class="{{ .size | default "headline" }} reveal mt-4 max-w-4xl text-balance text-garnet">{{ .title }}</h1>
+  {{- with .lede }}<p class="lede reveal mt-6 max-w-2xl text-ink-soft">{{ . | markdownify }}</p>{{ end }}
+</header>

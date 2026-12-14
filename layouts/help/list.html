@@ -1,0 +1,63 @@
+{{- /*
+  list.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  The help center: a search box, every article in its group, the common questions, and a
+  way to reach a person.
+*/ -}}
+{{ define "main" }}
+{{- $order := slice "Get started" "Machines and SSH" "Agents and chat" "Projects, tabs and panes" "iPhone and iPad" "Fix a problem" "Privacy and updates" }}
+{{- $icons := dict "Get started" "download" "Machines and SSH" "server" "Agents and chat" "chat" "Projects, tabs and panes" "panes" "iPhone and iPad" "phone" "Fix a problem" "wrench" "Privacy and updates" "lock" }}
+<section class="surface-gloss border-b border-garnet/[0.06]">
+  <div class="wrap-narrow py-16 text-center sm:py-24">
+    <p class="eyebrow reveal text-amber-deep">Help</p>
+    <h1 class="display reveal mt-4 text-garnet">{{ .Params.headline | default "How can we help?" }}</h1>
+    <p class="lede reveal mt-5 text-ink-soft">{{ .Params.lede | default "Short answers, written by the people who made the app." }}</p>
+    <label class="reveal relative mx-auto mt-8 block max-w-xl">
+      <span class="sr-only">Search the help pages</span>
+      <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-soft">{{ partial "icon.html" (dict "name" "search" "class" "h-5 w-5" "stroke" 2) }}</span>
+      <input type="search" class="field !rounded-full !py-4 !pl-12 text-[18px]" placeholder="Search. Try &ldquo;ssh key&rdquo; or &ldquo;worktree&rdquo;" data-help-search autocomplete="off">
+    </label>
+  </div>
+</section>
+<section class="bg-paper pb-24 sm:pb-32">
+  <div class="wrap grid gap-x-10 gap-y-12 pt-16 md:grid-cols-2 lg:grid-cols-3">
+    {{- range $g := $order }}
+    {{- $pages := where $.Pages "Params.group" $g }}
+    {{- with $pages }}
+    <div class="reveal" data-help-group>
+      <h2 class="flex items-center gap-3 text-[20px] font-semibold tracking-tight text-garnet"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-maple/25 text-garnet">{{ partial "icon.html" (dict "name" (index $icons $g) "class" "h-5 w-5") }}</span>{{ $g }}</h2>
+      <ul class="mt-4 space-y-1">
+        {{- range .ByWeight }}
+        <li data-help-item="{{ lower .Title }} {{ lower .Params.description }} {{ lower (.Plain | truncate 900) }}"><a class="-mx-3 block rounded-xl px-3 py-2 text-[17px] text-ink transition-colors hover:bg-garnet/[0.05] hover:text-ruby" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+    {{- end }}
+  </div>
+  <p class="wrap mt-12 hidden text-center text-[17px] text-ink-soft" data-help-empty>Nothing matches that. <a class="font-semibold text-ruby underline decoration-ruby/30 underline-offset-4" href="/contact/">Ask us</a> and we'll answer, then add it here.</p>
+
+  {{- with .Params.faq }}
+  <div class="wrap-narrow mt-24">
+    <h2 class="headline reveal text-center text-garnet">Common questions.</h2>
+    <div class="reveal mt-10">{{ partial "faq.html" . }}</div>
+  </div>
+  {{- end }}
+
+  <div class="wrap mt-24">
+    <div class="reveal grid items-center gap-8 rounded-[2rem] surface-walnut grain p-8 text-gloss sm:p-12 lg:grid-cols-3">
+      <div class="relative lg:col-span-2">
+        <h2 class="title text-gloss">Still stuck? Talk to a person.</h2>
+        <p class="mt-3 max-w-xl text-[18px] leading-relaxed text-gloss/70">Write to us. A real person who works on Shellac reads every message and writes back, most days within one working day.</p>
+      </div>
+      <div class="relative flex flex-wrap gap-3 lg:justify-end">
+        <a class="btn btn-amber" href="/contact/">{{ partial "icon.html" (dict "name" "mail" "class" "h-5 w-5" "stroke" 2) }}Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

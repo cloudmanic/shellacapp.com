@@ -1,0 +1,27 @@
+{{- /*
+  img.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  Draws one picture from assets/ as WebP in several widths, so a phone never downloads a
+  desktop-size file. Give it: src, alt, and optionally class, sizes, widths, eager, fill.
+  "fill" crops to a shape, such as "1600x900".
+*/ -}}
+{{- $img := resources.Get .src -}}
+{{- if not $img }}{{ errorf "img.html: no picture at %s" .src }}{{ end -}}
+{{- if .fill }}{{ $img = $img.Fill (printf "%s Center" .fill) }}{{ end -}}
+{{- $widths := .widths | default (slice 480 800 1200 1800 2640) -}}
+{{- $q := .q | default 82 -}}
+{{- $set := slice -}}
+{{- $last := $img -}}
+{{- range $widths -}}
+  {{- if le . $img.Width -}}
+    {{- $r := $img.Resize (printf "%dx webp q%d" . $q) -}}
+    {{- $set = $set | append (printf "%s %dw" $r.RelPermalink .) -}}
+    {{- $last = $r -}}
+  {{- end -}}
+{{- end -}}
+{{- if eq (len $set) 0 }}{{ $last = $img.Resize (printf "%dx webp q%d" $img.Width $q) }}{{ $set = slice (printf "%s %dw" $last.RelPermalink $img.Width) }}{{ end -}}
+<img src="{{ $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "(min-width: 1280px) 1200px, 94vw" }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .alt }}" {{ if .eager }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async"{{ with .class }} class="{{ . }}"{{ end }}>

@@ -1,0 +1,40 @@
+{{- /*
+  list.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  The blog, called Shop notes: the newest post large, the rest as cards.
+*/ -}}
+{{ define "main" }}
+<section class="bg-paper pb-24 sm:pb-32">
+  {{ partial "page-head.html" (dict "eyebrow" "Shop notes" "size" "display" "title" (.Params.headline | default "Notes from the shop.") "lede" (.Params.lede | default "How we work, what we've learned about running coding agents, and what's new in Shellac. No schedule. We write when there's something to say.")) }}
+  {{- $posts := .Pages.ByDate.Reverse }}
+  {{- with index $posts 0 }}
+  <div class="wrap mt-14">
+    <a class="card reveal group grid overflow-hidden lg:grid-cols-2" href="{{ .RelPermalink }}">
+      <div class="aspect-[16/10] overflow-hidden bg-walnut lg:aspect-auto">
+        {{ partial "img.html" (dict "src" (printf "images/photos/%s.jpg" (.Params.cover | default "maple")) "alt" (.Params.coverAlt | default "") "class" "h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" "sizes" "(min-width: 1024px) 580px, 92vw" "widths" (slice 640 1024 1536) "eager" true) }}
+      </div>
+      <div class="flex flex-col justify-center p-8 sm:p-12">
+        <p class="text-[14px] font-medium text-ink-soft"><span class="font-semibold text-amber-deep">Newest</span> · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+        <h2 class="title mt-3 text-garnet">{{ .Title }}</h2>
+        <p class="mt-3 text-[18px] leading-relaxed text-ink-soft">{{ .Params.description }}</p>
+        <span class="link-arrow mt-6">Read the note</span>
+      </div>
+    </a>
+  </div>
+  {{- end }}
+  <div class="wrap mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {{- range $i, $p := after 1 $posts }}
+    <div class="reveal flex" style="--reveal-delay:{{ mul (mod $i 3) 0.05 }}s">{{ partial "post-card.html" $p }}</div>
+    {{- end }}
+  </div>
+  <div class="wrap mt-12 flex flex-wrap items-center justify-between gap-4 text-[15px] text-ink-soft">
+    <p>New notes come by <a class="inline-flex items-center gap-1.5 font-semibold text-ruby underline decoration-ruby/30 underline-offset-4" href="/blog/index.xml">{{ partial "icon.html" (dict "name" "rss" "class" "h-4 w-4" "stroke" 2) }}RSS</a>. No newsletter. No pop-up.</p>
+  </div>
+  <div class="wrap mt-16"><div class="reveal">{{ partial "harbor-card.html" "blog-list" }}</div></div>
+</section>
+{{ partial "close.html" (dict "spot" "blog-close") }}
+{{ end }}

@@ -1,0 +1,616 @@
+/*
+  main.css
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  The whole site's styles. Tailwind reads the classes Hugo found in the built pages, so
+  only what is used ships.
+*/
+
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@source "hugo_stats.json";
+
+/* The brand palette, sampled from the app icon: maple wood, garnet shellac, amber light. */
+@theme {
+  --color-maple: #e7a448;
+  --color-maple-shade: #c9812c;
+  --color-maple-light: #f3c98a;
+  --color-garnet: #360201;
+  --color-ruby: #971c01;
+  --color-amber: #e2610a;
+  --color-amber-deep: #b94b05;
+  --color-gloss: #f8efed;
+  --color-paper: #fdf9f5;
+  --color-walnut: #290e02;
+  --color-walnut-deep: #1a0801;
+  --color-walnut-soft: #3a1a0a;
+  --color-blonde: #d5a36b;
+  --color-ink: #2a0d06;
+  --color-ink-soft: #6b4a3c;
+  --color-line: #ead9cd;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: ui-serif, "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-window: 0 0 0 1px rgb(26 8 1 / 0.12), 0 30px 60px -20px rgb(26 8 1 / 0.45), 0 60px 120px -30px rgb(26 8 1 / 0.35);
+  --shadow-card: 0 1px 2px rgb(54 2 1 / 0.04), 0 12px 32px -12px rgb(54 2 1 / 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(226 97 10 / 0.25);
+  }
+
+  /* One visible focus ring everywhere, so the keyboard never gets lost. */
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  /* The page column. Wide enough for a screenshot, narrow enough to read. */
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .wrap-narrow {
+    width: 100%;
+    max-width: 46rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  /* Headline sizes. They scale with the screen so a phone never gets a wall of type. */
+  .display {
+    font-size: clamp(2.75rem, 7.2vw, 5.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+  }
+
+  .headline {
+    font-size: clamp(2.1rem, 4.6vw, 3.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+
+  .title {
+    font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    font-weight: 650;
+  }
+
+  .lede {
+    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+
+  .eyebrow {
+    font-size: 0.8125rem;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 650;
+  }
+
+  /* Buttons. The main one is poured garnet shellac: dark, glossy, with a lit top edge. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 999px;
+    padding: 0.85rem 1.5rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: transform 0.25s var(--ease-out-soft), box-shadow 0.25s var(--ease-out-soft), background-color 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-garnet {
+    color: var(--color-gloss);
+    background: linear-gradient(180deg, #6a0f04 0%, var(--color-garnet) 62%, #250100 100%);
+    box-shadow: inset 0 1px 0 rgb(255 214 190 / 0.35), inset 0 -1px 0 rgb(0 0 0 / 0.4), 0 1px 2px rgb(54 2 1 / 0.3), 0 10px 24px -8px rgb(151 28 1 / 0.55);
+  }
+
+  .btn-garnet:hover {
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgb(255 214 190 / 0.45), inset 0 -1px 0 rgb(0 0 0 / 0.4), 0 2px 4px rgb(54 2 1 / 0.3), 0 16px 32px -8px rgb(151 28 1 / 0.6);
+  }
+
+  .btn-amber {
+    color: var(--color-garnet);
+    background: linear-gradient(180deg, #f6b45c 0%, var(--color-maple) 55%, #dc9336 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 10px 28px -10px rgb(231 164 72 / 0.7);
+  }
+
+  .btn-amber:hover {
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 16px 36px -10px rgb(231 164 72 / 0.8);
+  }
+
+  .btn-quiet {
+    color: var(--color-garnet);
+    background: rgb(54 2 1 / 0.06);
+  }
+
+  .btn-quiet:hover {
+    background: rgb(54 2 1 / 0.1);
+  }
+
+  .btn-quiet-dark {
+    color: var(--color-gloss);
+    background: rgb(248 239 237 / 0.1);
+    box-shadow: inset 0 0 0 1px rgb(248 239 237 / 0.14);
+  }
+
+  .btn-quiet-dark:hover {
+    background: rgb(248 239 237 / 0.16);
+  }
+
+  .btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+  }
+
+  /* A text link with an arrow that leans forward on hover. */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 600;
+    color: var(--color-ruby);
+  }
+
+  .link-arrow::after {
+    content: "→";
+    transition: transform 0.25s var(--ease-out-soft);
+  }
+
+  .link-arrow:hover::after {
+    transform: translateX(3px);
+  }
+
+  .on-dark .link-arrow,
+  .link-arrow.on-dark {
+    color: var(--color-maple);
+  }
+
+  /* Cards. Soft edges, a hairline, and a shadow you feel more than see. */
+  .card {
+    border-radius: 1.75rem;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgb(54 2 1 / 0.06), var(--shadow-card);
+  }
+
+  .card-dark {
+    border-radius: 1.75rem;
+    background: linear-gradient(180deg, rgb(248 239 237 / 0.07), rgb(248 239 237 / 0.03));
+    box-shadow: inset 0 0 0 1px rgb(248 239 237 / 0.09);
+  }
+
+  /* A product picture. The pictures have see-through corners, so the shadow follows the
+     real shape of the window or the phone. */
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 2px 3px rgb(26 8 1 / 0.25)) drop-shadow(0 28px 44px rgb(26 8 1 / 0.38));
+  }
+
+  .shot-soft {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 1px 2px rgb(26 8 1 / 0.2)) drop-shadow(0 16px 28px rgb(26 8 1 / 0.28));
+  }
+
+  /* The app icon, cut to the Mac's rounded square. */
+  .app-icon {
+    border-radius: 22.5%;
+    box-shadow: 0 1px 1px rgb(54 2 1 / 0.2), 0 18px 40px -12px rgb(54 2 1 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  }
+
+  /* Wood surfaces, drawn with gradients so no image has to load for a background. */
+  .surface-maple {
+    background:
+      radial-gradient(120% 80% at 20% 0%, rgb(255 236 200 / 0.55), transparent 60%),
+      linear-gradient(180deg, #efb45f 0%, var(--color-maple) 45%, #d99537 100%);
+  }
+
+  .surface-walnut {
+    color: var(--color-gloss);
+    background:
+      radial-gradient(90% 60% at 15% 0%, rgb(226 97 10 / 0.16), transparent 60%),
+      radial-gradient(70% 50% at 90% 100%, rgb(151 28 1 / 0.22), transparent 65%),
+      linear-gradient(180deg, #2f1104 0%, var(--color-walnut) 40%, var(--color-walnut-deep) 100%);
+  }
+
+  .surface-gloss {
+    background: linear-gradient(180deg, var(--color-paper) 0%, var(--color-gloss) 100%);
+  }
+
+  /* Fine horizontal grain over a wood surface. */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image: repeating-linear-gradient(
+      180deg,
+      rgb(54 2 1 / 0.035) 0px,
+      rgb(54 2 1 / 0) 2px,
+      rgb(255 240 220 / 0.03) 5px,
+      rgb(54 2 1 / 0) 9px,
+      rgb(54 2 1 / 0.025) 13px
+    );
+  }
+
+  /* Small pills: status tags, platform tags, the Harbor bar. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border-radius: 999px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  /* A status dot that breathes, like the one beside a working agent. */
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    display: inline-block;
+    flex: none;
+  }
+
+  .dot-live {
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+
+  /* Things that rise into place as they scroll into view. Off when motion is reduced. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s var(--ease-out-soft), transform 0.9s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+
+  .reveal.is-in,
+  .no-js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Long-form text: the blog, help pages, the letter. */
+  .prose-shellac {
+    --tw-prose-body: var(--color-ink);
+    --tw-prose-headings: var(--color-garnet);
+    --tw-prose-lead: var(--color-ink-soft);
+    --tw-prose-links: var(--color-ruby);
+    --tw-prose-bold: var(--color-garnet);
+    --tw-prose-counters: var(--color-ink-soft);
+    --tw-prose-bullets: var(--color-maple-shade);
+    --tw-prose-hr: var(--color-line);
+    --tw-prose-quotes: var(--color-garnet);
+    --tw-prose-quote-borders: var(--color-maple);
+    --tw-prose-captions: var(--color-ink-soft);
+    --tw-prose-code: var(--color-garnet);
+    --tw-prose-pre-code: #f5e9dc;
+    --tw-prose-pre-bg: var(--color-walnut);
+    --tw-prose-th-borders: var(--color-line);
+    --tw-prose-td-borders: var(--color-line);
+    font-size: 1.125rem;
+    line-height: 1.7;
+    max-width: none;
+  }
+
+  .prose-shellac :where(h2) {
+    font-size: 1.75rem;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin-top: 2.6em;
+  }
+
+  .prose-shellac :where(h3) {
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+  }
+
+  .prose-shellac :where(a) {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    font-weight: 550;
+  }
+
+  .prose-shellac :where(code):not(:where(pre code)) {
+    background: rgb(54 2 1 / 0.06);
+    border-radius: 6px;
+    padding: 0.15em 0.4em;
+    font-weight: 500;
+    font-size: 0.88em;
+  }
+
+  .prose-shellac :where(code):not(:where(pre code))::before,
+  .prose-shellac :where(code):not(:where(pre code))::after {
+    content: none;
+  }
+
+  .prose-shellac :where(pre) {
+    border-radius: 14px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    box-shadow: inset 0 0 0 1px rgb(248 239 237 / 0.08);
+  }
+
+  .prose-shellac :where(blockquote) {
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .prose-shellac :where(blockquote p)::before,
+  .prose-shellac :where(blockquote p)::after {
+    content: none;
+  }
+
+  .prose-shellac :where(img) {
+    border-radius: 16px;
+  }
+
+  .prose-shellac :where(table) {
+    font-size: 0.95rem;
+  }
+
+  .prose-shellac :where(kbd) {
+    font-family: var(--font-sans);
+    font-size: 0.85em;
+    border-radius: 6px;
+    padding: 0.1em 0.45em;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgb(54 2 1 / 0.14), 0 1px 0 1px rgb(54 2 1 / 0.1);
+  }
+
+  /* The letter reads like a letter: a serif, a little larger, a little slower. */
+  .letter {
+    font-family: var(--font-serif);
+    font-size: clamp(1.2rem, 1.5vw, 1.4rem);
+    line-height: 1.75;
+    color: var(--color-ink);
+  }
+
+  .letter p + p {
+    margin-top: 1.4em;
+  }
+
+  /* The pop-up note. The browser's own dialog does the hard parts. */
+  dialog.note {
+    margin: auto;
+    border-radius: 1.75rem;
+    padding: 0;
+    width: min(92vw, 28rem);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow: 0 0 0 1px rgb(54 2 1 / 0.08), 0 40px 100px -20px rgb(26 8 1 / 0.6);
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+    transition: opacity 0.3s var(--ease-out-soft), transform 0.3s var(--ease-out-soft), overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+  }
+
+  dialog.note[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    dialog.note[open] {
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+    }
+  }
+
+  dialog.note::backdrop {
+    background: rgb(26 8 1 / 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  /* The questions list opens and closes without script. */
+  details.faq summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  details.faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details.faq .faq-mark {
+    transition: transform 0.3s var(--ease-out-soft);
+  }
+
+  details.faq[open] .faq-mark {
+    transform: rotate(45deg);
+  }
+
+  /* Form fields. */
+  .field {
+    width: 100%;
+    border-radius: 0.9rem;
+    background: #fff;
+    padding: 0.85rem 1rem;
+    font-size: 1.0625rem;
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px rgb(54 2 1 / 0.14);
+    transition: box-shadow 0.2s;
+  }
+
+  .field::placeholder {
+    color: rgb(107 74 60 / 0.6);
+  }
+
+  .field:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--color-amber), 0 0 0 4px rgb(226 97 10 / 0.15);
+  }
+
+  /* The comparison tables. */
+  .compare-table th,
+  .compare-table td {
+    padding: 0.95rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .compare-table thead th {
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+
+  .compare-table tbody th {
+    font-weight: 600;
+    color: var(--color-garnet);
+  }
+
+  .compare-table td:nth-child(2) {
+    background: rgb(231 164 72 / 0.12);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Text filled with poured shellac, for one or two words in a headline. */
+  .text-shellac {
+    background: linear-gradient(180deg, #b93308 0%, var(--color-ruby) 40%, var(--color-garnet) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-honey {
+    background: linear-gradient(180deg, #ffd9a0 0%, var(--color-maple) 60%, var(--color-maple-shade) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@keyframes breathe {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .dot-live {
+    animation: none;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Code colors for the blog and help pages, tuned for the walnut code block. */
+.chroma { color: #f5e9dc; }
+.chroma .c, .chroma .c1, .chroma .cm, .chroma .ch { color: #a98a72; font-style: italic; }
+.chroma .k, .chroma .kd, .chroma .kn, .chroma .kr, .chroma .kc { color: #f0a35e; }
+.chroma .s, .chroma .s1, .chroma .s2, .chroma .sb { color: #e8c98a; }
+.chroma .nb, .chroma .nf, .chroma .nx { color: #ffd9a0; }
+.chroma .m, .chroma .mi, .chroma .mf { color: #f28b6b; }
+.chroma .o, .chroma .p { color: #d5b9a3; }
+.chroma .nv, .chroma .vg { color: #f6c7a8; }

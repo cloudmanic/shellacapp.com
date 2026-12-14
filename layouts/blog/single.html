@@ -1,0 +1,48 @@
+{{- /*
+  single.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  One blog post: the photo, the words, who wrote it, and where to go next.
+*/ -}}
+{{ define "main" }}
+<article class="bg-paper pb-24 sm:pb-32">
+  <header class="wrap-narrow pt-14 sm:pt-20">
+    <p class="reveal text-[14px] text-ink-soft"><a class="font-semibold text-amber-deep hover:text-ruby" href="/blog/">Shop notes</a> <span class="text-ink-soft/40" aria-hidden="true">/</span> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> · {{ .ReadingTime }} min read</p>
+    <h1 class="headline reveal mt-5 text-balance text-garnet">{{ .Title }}</h1>
+    <p class="lede reveal mt-5 text-ink-soft">{{ .Params.description }}</p>
+  </header>
+  <div class="wrap mt-10 max-w-[64rem]">
+    <div class="reveal overflow-hidden rounded-[1.75rem] shadow-[0_30px_70px_-32px_rgb(54_2_1/0.55)]">
+      {{ partial "img.html" (dict "src" (printf "images/photos/%s.jpg" (.Params.cover | default "maple")) "alt" (.Params.coverAlt | default "") "class" "w-full" "fill" "1536x768" "sizes" "(min-width: 1100px) 960px, 94vw" "widths" (slice 640 1024 1536) "eager" true) }}
+    </div>
+  </div>
+  <div class="wrap-narrow mt-12">
+    <div class="prose-shellac prose reveal">{{ .Content }}</div>
+
+    {{- with .Params.faq }}
+    <h2 class="title mt-16 text-garnet">Short answers</h2>
+    <div class="mt-6">{{ partial "faq.html" . }}</div>
+    {{- end }}
+
+    <div class="mt-14 flex items-center gap-4 border-t border-garnet/10 pt-8">
+      {{ partial "img.html" (dict "src" "images/icon.png" "alt" "" "class" "app-icon h-14 w-14 flex-none" "widths" (slice 112 224) "sizes" "56px") }}
+      <p class="text-[16px] leading-relaxed text-ink-soft"><strong class="text-garnet">{{ .Params.author | default site.Params.author }}</strong> makes Shellac and <a class="font-semibold text-ruby underline decoration-ruby/30 underline-offset-4" href="{{ partial "harbor-url.html" "blog-author" }}">Harbor</a> at Cloudmanic Labs in Newberg, Oregon. Got a question about this note? Write to <a class="font-semibold text-ruby underline decoration-ruby/30 underline-offset-4" href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>
+    </div>
+
+    <div class="reveal mt-12">{{ partial "harbor-card.html" (printf "blog-%s" .File.ContentBaseName) }}</div>
+  </div>
+
+  <div class="wrap mt-20">
+    <h2 class="eyebrow text-ink-soft">Keep reading</h2>
+    <div class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {{- range first 3 (where (.CurrentSection.Pages.ByDate.Reverse) "RelPermalink" "ne" .RelPermalink) }}
+      <div class="flex">{{ partial "post-card.html" . }}</div>
+      {{- end }}
+    </div>
+  </div>
+</article>
+{{ partial "close.html" (dict "spot" "blog-close") }}
+{{ end }}

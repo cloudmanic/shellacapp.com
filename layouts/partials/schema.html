@@ -1,0 +1,40 @@
+{{- /*
+  schema.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  The structured data search engines read: who makes Shellac, what the app is, and what
+  kind of page this is. A page's own questions (front matter "faq") become a FAQ block.
+*/ -}}
+{{- $org := dict "@type" "Organization" "@id" (printf "%s#org" site.BaseURL) "name" "Cloudmanic Labs" "legalName" "Cloudmanic Labs, LLC" "url" site.Params.cloudmanicURL "email" site.Params.email "address" (dict "@type" "PostalAddress" "addressLocality" "Newberg" "addressRegion" "OR" "addressCountry" "US") -}}
+{{- $site := dict "@type" "WebSite" "@id" (printf "%s#site" site.BaseURL) "url" site.BaseURL "name" "Shellac" "description" site.Params.description "publisher" (dict "@id" (printf "%s#org" site.BaseURL)) "inLanguage" "en-US" -}}
+{{- $app := dict "@type" "SoftwareApplication" "@id" (printf "%s#app" site.BaseURL) "name" "Shellac" "alternateName" "Shellac: Terminals & Agents" "description" site.Params.description "url" site.BaseURL "applicationCategory" "DeveloperApplication" "operatingSystem" (printf "macOS %s or later, iOS 17 or later, iPadOS 17 or later" site.Params.minMacOS) "softwareVersion" site.Params.version "image" ("images/icons/icon-512.png" | absURL) "screenshot" (site.Params.social | absURL) "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD") "author" (dict "@id" (printf "%s#org" site.BaseURL)) "publisher" (dict "@id" (printf "%s#org" site.BaseURL)) -}}
+{{- $graph := slice $org $site -}}
+{{- if or .IsHome (eq .RelPermalink "/download/") (eq .Section "features") -}}
+  {{- $graph = $graph | append $app -}}
+{{- end -}}
+{{- if and (eq .Section "blog") .IsPage -}}
+  {{- $post := dict "@type" "BlogPosting" "headline" .Title "description" (.Params.description | default .Summary | plainify) "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "mainEntityOfPage" .Permalink "author" (cond (isset .Params "author") (dict "@type" "Person" "name" .Params.author) (dict "@type" "Organization" "name" "Cloudmanic Labs" "url" site.Params.cloudmanicURL)) "publisher" (dict "@id" (printf "%s#org" site.BaseURL)) -}}
+  {{- with .Params.cover }}{{ with resources.Get (printf "images/photos/%s.jpg" .) }}{{ $post = merge $post (dict "image" ((.Fill "1200x630 Center jpg q85").Permalink)) }}{{ end }}{{ end -}}
+  {{- $graph = $graph | append $post -}}
+{{- end -}}
+{{- with .Params.faq -}}
+  {{- $qs := slice -}}
+  {{- range . -}}
+    {{- $qs = $qs | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" (.a | markdownify | plainify | htmlUnescape))) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict "@type" "FAQPage" "mainEntity" $qs) -}}
+{{- end -}}
+{{- if not .IsHome -}}
+  {{- $crumbs := slice -}}
+  {{- $pos := 0 -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- $pos = add $pos 1 -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" (cond .IsHome "Shellac" .Title) "item" .Permalink) -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add $pos 1) "name" .Title "item" .Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

@@ -1,0 +1,26 @@
+{{- /*
+  buttons.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  The two download buttons. Each is a real link once its address is set in hugo.toml;
+  until then it opens a short note. Call it with (dict "dark" true) on a dark background,
+  and "spot" to name where on the page it is.
+*/ -}}
+{{- $main := cond (.dark | default false) "btn btn-amber" "btn btn-garnet" -}}
+{{- $side := cond (.dark | default false) "btn btn-quiet-dark" "btn btn-quiet" -}}
+{{- $spot := .spot | default "page" -}}
+<div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center {{ .class | default "sm:justify-center" }}">
+  {{- with site.Params.macDownloadURL }}
+  <a class="{{ $main }}" href="{{ . }}" data-event="Download Mac" data-spot="{{ $spot }}">{{ partial "icon.html" (dict "name" "download" "class" "h-[18px] w-[18px]" "stroke" 2) }}Download for Mac</a>
+  {{- else }}
+  <button type="button" class="{{ $main }}" data-note="mac" data-event="Download Mac" data-spot="{{ $spot }}">{{ partial "icon.html" (dict "name" "download" "class" "h-[18px] w-[18px]" "stroke" 2) }}Download for Mac</button>
+  {{- end }}
+  {{- with site.Params.iosAppStoreURL }}
+  <a class="{{ $side }}" href="{{ . }}" data-event="Get iPhone" data-spot="{{ $spot }}">{{ partial "icon.html" (dict "name" "phone" "class" "h-[18px] w-[18px]" "stroke" 2) }}Get it for iPhone and iPad</a>
+  {{- else }}
+  <button type="button" class="{{ $side }}" data-note="ios" data-event="Get iPhone" data-spot="{{ $spot }}">{{ partial "icon.html" (dict "name" "phone" "class" "h-[18px] w-[18px]" "stroke" 2) }}Get it for iPhone and iPad</button>
+  {{- end }}
+</div>

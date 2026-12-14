@@ -1,0 +1,15 @@
+{
+  "name": "shellacapp.com",
+  "private": true,
+  "description": "The marketing site for Shellac, at shellacapp.com.",
+  "scripts": {
+    "build": "hugo --gc --minify",
+    "shots": "node scripts/shots.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "@tailwindcss/typography": "^0.5.16",
+    "playwright-core": "^1.66.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

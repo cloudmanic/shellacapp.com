@@ -1,0 +1,14 @@
+{{- /*
+  shot.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  A product picture inside a page of words. Use it as: shot name="mac-chat-s" alt="…"
+  and, if you like, caption="…" and narrow="true" for a phone-size picture.
+*/ -}}
+<figure class="not-prose my-10">
+  <div class="{{ if .Get "narrow" }}mx-auto max-w-[280px]{{ end }}">{{ partial "img.html" (dict "src" (printf "images/shots/%s.png" (.Get "name")) "alt" (.Get "alt") "class" "shot-soft" "sizes" "(min-width: 768px) 690px, 92vw" "widths" (slice 480 800 1200 1600)) }}</div>
+  {{- with .Get "caption" }}<figcaption class="mt-4 text-center text-[14px] text-ink-soft">{{ . }}</figcaption>{{ end }}
+</figure>

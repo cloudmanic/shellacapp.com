@@ -1,0 +1,40 @@
+{{- /*
+  header.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  The site menu. It stays at the top while the page scrolls. On a phone the links fold into
+  a menu that opens without any script.
+*/ -}}
+<header class="sticky top-0 z-50 border-b border-garnet/[0.07] bg-paper/80 backdrop-blur-xl backdrop-saturate-150">
+  <div class="wrap flex h-14 items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-2.5" aria-label="Shellac home">
+      {{ partial "img.html" (dict "src" "images/icon.png" "alt" "" "class" "h-7 w-7 rounded-[7px] shadow-sm" "widths" (slice 56 112) "sizes" "28px" "eager" true) }}
+      <span class="text-[19px] font-bold tracking-tight text-garnet">Shellac</span>
+    </a>
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Main">
+      {{- $current := . }}
+      {{- range site.Menus.main }}
+      <a href="{{ .URL }}" class="text-[14px] font-medium transition-colors hover:text-garnet {{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}text-garnet{{ else }}text-ink-soft{{ end }}"{{ if $current.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="/download/" class="btn btn-garnet btn-sm">Download</a>
+      <details class="group relative md:hidden">
+        <summary class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full text-garnet hover:bg-garnet/[0.06] [&::-webkit-details-marker]:hidden" aria-label="Menu">
+          <svg class="h-5 w-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          <svg class="hidden h-5 w-5 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </summary>
+        <nav class="absolute right-0 top-12 w-60 rounded-2xl bg-paper p-2 shadow-[0_0_0_1px_rgb(54_2_1/0.08),0_24px_60px_-12px_rgb(26_8_1/0.4)]" aria-label="Main, small screen">
+          {{- range site.Menus.main }}
+          <a href="{{ .URL }}" class="block rounded-xl px-4 py-3 text-[16px] font-medium text-garnet hover:bg-garnet/[0.05]">{{ .Name }}</a>
+          {{- end }}
+          <a href="/why/" class="block rounded-xl px-4 py-3 text-[16px] font-medium text-garnet hover:bg-garnet/[0.05]">Why Shellac</a>
+          <a href="/changelog/" class="block rounded-xl px-4 py-3 text-[16px] font-medium text-garnet hover:bg-garnet/[0.05]">Fresh coats</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,9 @@
+# Build output and tool folders. Nothing here is hand-written.
+/public/
+/resources/
+/node_modules/
+/hugo_stats.json
+.hugo_build.lock
+.DS_Store
+.playwright/
+.playwright-cli/

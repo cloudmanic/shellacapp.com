@@ -1,0 +1,82 @@
+# deploy.yml
+# shellacapp.com
+#
+# Created on 2026-12-13.
+# Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+#
+# Builds the site and publishes it to GitHub Pages on every push to main.
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time. A newer push waits for the running deploy to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: 0.161.1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Install Hugo
+        run: |
+          curl -sSL -o "${RUNNER_TEMP}/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "${RUNNER_TEMP}/hugo.deb"
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install the build tools
+        run: npm ci
+
+      - name: Set up Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # Resized pictures are kept between builds, so a deploy does not redo them all.
+      - name: Restore the picture cache
+        uses: actions/cache@v4
+        with:
+          path: resources/_gen
+          key: hugo-resources-${{ hashFiles('assets/images/**') }}
+          restore-keys: hugo-resources-
+
+      - name: Build
+        env:
+          HUGO_ENVIRONMENT: production
+          TZ: America/Los_Angeles
+        run: hugo --gc --minify
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

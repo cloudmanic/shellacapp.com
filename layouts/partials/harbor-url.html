@@ -1,0 +1,11 @@
+{{- /*
+  harbor-url.html
+  shellacapp.com
+
+  Created on 2026-12-13.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  Builds a link to Harbor that says which spot on this site it came from. Call it with the
+  name of the spot, such as "footer".
+*/ -}}
+{{- printf "%s?utm_source=shellacapp&utm_medium=referral&utm_campaign=oss-sponsorship&utm_content=%s" site.Params.harborURL . -}}
