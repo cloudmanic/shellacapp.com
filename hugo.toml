@@ -25,7 +25,7 @@ timeout = "120s"
 
   # The name under blog posts and the letter. A post can set its own "author".
   author = "The Shellac team"
-  version = "0.1.0"
+  version = "1.0.1"
   minMacOS = "14"
 
   # Where the Mac download lives. While this is empty, the download buttons open a short
