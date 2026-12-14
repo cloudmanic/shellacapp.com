@@ -25,8 +25,6 @@ needs:
 faq:
   - q: "Is it really free?"
     a: "Yes. No trial, no license key, no paid tier. [Here's why](/why/)."
-  - q: "Is the Mac download ready?"
-    a: "If the button above downloads a file, yes. If it shows a short note, the first public build is a few days out. Write to [help@shellacapp.com](mailto:help@shellacapp.com) and we'll tell you the moment it's up."
   - q: "How do updates work?"
     a: "The Mac app checks this site for a new version and offers to install it. The iPhone and iPad app updates through the App Store. Every release is listed in the [changelog](/changelog/)."
   - q: "How do I remove it?"

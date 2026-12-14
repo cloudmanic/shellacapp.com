@@ -30,7 +30,7 @@ timeout = "120s"
 
   # Where the Mac download lives. While this is empty, the download buttons open a short
   # "almost ready" note instead of a broken link.
-  macDownloadURL = ""
+  macDownloadURL = "https://github.com/cloudmanic/shellac-swift/releases/latest/download/Shellac.zip"
 
   # The App Store address. While this is empty, the iPhone and iPad buttons open the
   # "in review" note.
