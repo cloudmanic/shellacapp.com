@@ -36,7 +36,7 @@ rows:
     shellac: "Mac, macOS 14 or later"
     them: "macOS 11 or later, Windows 10 or later, Linux"
   - what: "Phone and tablet"
-    shellac: "iPhone and iPad. In App Store review, out shortly."
+    shellac: "iPhone and iPad, on the App Store."
     them: "No mobile app"
   - what: "Remote machines"
     shellac: "Any machine you reach over SSH"

@@ -40,7 +40,7 @@ rows:
     shellac: "Mac, macOS 14 or later"
     them: "macOS desktop app"
   - what: "Phone"
-    shellac: "iPhone and iPad. In App Store review, out shortly."
+    shellac: "iPhone and iPad, on the App Store."
     them: "iPhone and Android"
   - what: "How the phone connects"
     shellac: "Straight to each machine over SSH"

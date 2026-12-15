@@ -126,7 +126,7 @@ It works across machines because the state comes from [Herdr Core](/herdr-core/)
 The limits:
 
 - Status shows for agents that report it to Herdr Core, such as Claude Code and Codex. An agent that reports nothing runs fine and shows no dot.
-- Notifications are on the Mac only. The iPhone and iPad app, which is in App Store review, shows who needs you when you open it. It does not send push alerts yet. If a buzz in your pocket is the thing you need most, Remote Control does that today.
+- Notifications are on the Mac only. The iPhone and iPad app shows who needs you when you open it. It does not send push alerts yet. If a buzz in your pocket is the thing you need most, Remote Control does that today.
 - Shellac needs Herdr Core on each machine. It installs it for you.
 
 There is more on the [agent status page](/features/agent-status/). Shellac is free and open source, and [the Mac app is here](/download/).

@@ -42,7 +42,7 @@ rows:
     shellac: "Mac, macOS 14 or later"
     them: "macOS (Apple silicon), Linux and Windows"
   - what: "Phone and tablet"
-    shellac: "iPhone and iPad. In App Store review, out shortly."
+    shellac: "iPhone and iPad, on the App Store."
     them: "iPhone, iPad and Android"
   - what: "Layout"
     shellac: "Projects, spaces, tabs and panes. A project can span machines."

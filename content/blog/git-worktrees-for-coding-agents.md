@@ -157,7 +157,7 @@ Removing a worktree runs `git worktree remove`. It never deletes the branch, and
 
 Shellac does not install your dependencies or copy your `.env`. Those traps are still yours.
 
-Shellac is free and open source. It is a Mac app, with an iPhone and iPad app in App Store review, and it needs [Herdr Core](/herdr-core/) on each machine, which it installs for you. [Download it here](/download/) if you want to try it.
+Shellac is free and open source. It is a Mac app, with an iPhone and iPad app, and it needs [Herdr Core](/herdr-core/) on each machine, which it installs for you. [Download it here](/download/) if you want to try it.
 
 ## The short version
 

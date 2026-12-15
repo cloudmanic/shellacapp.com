@@ -6,7 +6,7 @@
 # Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
 title: "Download"
 seoTitle: "Download Shellac for Mac, iPhone and iPad"
-description: "Download Shellac for Mac, free. Needs macOS 14 or later. The iPhone and iPad app is in App Store review and will be out shortly. No account, no license key."
+description: "Download Shellac for Mac, free. Needs macOS 14 or later. The iPhone and iPad app is free on the App Store. No account, no license key."
 layout: "download"
 headline: "Get Shellac."
 lede: "Free for Mac, iPhone and iPad. No account, no trial, no license key."

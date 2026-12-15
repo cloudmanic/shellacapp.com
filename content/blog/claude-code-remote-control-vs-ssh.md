@@ -139,7 +139,7 @@ A few tools fix these and keep the straight SSH line. Herdr and Rex both show ag
 
 Shellac is our own take. It is a native Mac and iPhone app that reaches each machine over SSH and shows every terminal in one window. It marks each agent as working, waiting or done, and the Mac taps you on the shoulder when one needs you. It can flip a Claude Code pane into [a clean chat](/features/chat-view/), which is most of what makes Remote Control pleasant to read.
 
-To be fair about the limits: Shellac needs [Herdr Core](/herdr-core/) on each machine, though it installs it for you. The chat view reads Claude Code only, for now. The iPhone app is with Apple for review and will be out shortly. And the phone does not send push alerts yet, which Remote Control does.
+To be fair about the limits: Shellac needs [Herdr Core](/herdr-core/) on each machine, though it installs it for you. The chat view reads Claude Code only, for now. And the phone does not send push alerts yet, which Remote Control does.
 
 It is free, with no account. There is a fuller comparison at [Shellac and Claude Code Remote Control](/compare/claude-code-remote-control/).
 

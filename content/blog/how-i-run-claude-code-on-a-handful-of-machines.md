@@ -79,7 +79,7 @@ Later, on the couch, I open Shellac on my phone. Same machines, same projects, s
 
 The phone doesn't send alerts. I'm fine with that. I open it when I choose to, look at the agents list, and see who's waiting. Usually it's one question. I answer it in the chat view, with my thumb. Then I put the phone down.
 
-That's the whole evening shift. Two minutes, maybe. The iPhone app is in App Store review as I write this and should be out shortly. The rest is on the [iPhone and iPad page](/features/iphone-ipad/).
+That's the whole evening shift. Two minutes, maybe. The iPhone app is on the [App Store](https://apps.apple.com/app/id6846345030). The rest is on the [iPhone and iPad page](/features/iphone-ipad/).
 
 ## What I'd tell you to copy
 
