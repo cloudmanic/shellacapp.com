@@ -9,6 +9,6 @@
   if you like, caption="…".
 */ -}}
 <figure class="not-prose my-10">
-  <div class="overflow-hidden rounded-[1.5rem] shadow-[0_24px_60px_-28px_rgb(54_2_1/0.5)]">{{ partial "img.html" (dict "src" (printf "images/photos/%s.jpg" (.Get "name")) "alt" (.Get "alt") "class" "w-full" "fill" "1536x864" "sizes" "(min-width: 768px) 690px, 92vw" "widths" (slice 640 1024 1536)) }}</div>
+  <div class="overflow-hidden rounded-[1.5rem]">{{ partial "img.html" (dict "src" (printf "images/photos/%s.jpg" (.Get "name")) "alt" (.Get "alt") "class" "w-full" "fill" "1536x864" "sizes" "(min-width: 768px) 690px, 92vw" "widths" (slice 640 1024 1536)) }}</div>
   {{- with .Get "caption" }}<figcaption class="mt-4 text-center text-[14px] text-ink-soft">{{ . }}</figcaption>{{ end }}
 </figure>

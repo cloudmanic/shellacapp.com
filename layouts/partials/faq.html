@@ -8,12 +8,12 @@
   A list of questions that open and close. Call it with a list of items that each have
   "q" and "a". The answers may hold Markdown.
 */ -}}
-<div class="divide-y divide-garnet/10 border-y border-garnet/10">
+<div class="divide-y divide-line border-y border-line">
   {{- range . }}
   <details class="faq group">
-    <summary class="flex items-center justify-between gap-6 py-5 text-[19px] font-semibold tracking-tight text-garnet">
+    <summary class="flex items-center justify-between gap-6 py-6 text-[19px] font-semibold tracking-tight text-ink">
       <span>{{ .q }}</span>
-      <span class="faq-mark flex h-7 w-7 flex-none items-center justify-center rounded-full bg-garnet/[0.06] text-garnet">{{ partial "icon.html" (dict "name" "plus" "class" "h-4 w-4" "stroke" 2.2) }}</span>
+      <span class="faq-mark flex h-7 w-7 flex-none items-center justify-center text-ink-soft">{{ partial "icon.html" (dict "name" "plus" "class" "h-4 w-4" "stroke" 2.2) }}</span>
     </summary>
     <div class="prose-shellac prose -mt-1 pb-6 pr-10 text-ink-soft">{{ .a | markdownify }}</div>
   </details>

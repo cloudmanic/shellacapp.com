@@ -13,12 +13,12 @@
   <nav aria-label="Breadcrumb" class="reveal mb-6 text-[14px] text-ink-soft">
     <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
       {{- range . }}
-      <li class="flex items-center gap-2"><a class="hover:text-ruby" href="{{ index . 1 }}">{{ index . 0 }}</a><span aria-hidden="true" class="text-ink-soft/40">/</span></li>
+      <li class="flex items-center gap-2"><a class="hover:text-ink hover:underline" href="{{ index . 1 }}">{{ index . 0 }}</a><span aria-hidden="true" class="text-ink-faint">/</span></li>
       {{- end }}
     </ol>
   </nav>
   {{- end }}
-  {{- with .eyebrow }}<p class="eyebrow reveal text-amber-deep">{{ . }}</p>{{ end }}
-  <h1 class="{{ .size | default "headline" }} reveal mt-4 max-w-4xl text-balance text-garnet">{{ .title }}</h1>
+  {{- with .eyebrow }}<p class="eyebrow reveal text-accent">{{ . }}</p>{{ end }}
+  <h1 class="{{ .size | default "headline" }} reveal mt-4 max-w-4xl text-balance text-ink">{{ .title }}</h1>
   {{- with .lede }}<p class="lede reveal mt-6 max-w-2xl text-ink-soft">{{ . | markdownify }}</p>{{ end }}
 </header>

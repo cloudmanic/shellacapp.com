@@ -6,14 +6,16 @@
   Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
 
   A card that says who makes Shellac and what else they make. It goes at the end of long
-  pages. Call it with the name of the spot it sits in, for the link back to Harbor.
+  pages. Call it with the name of the spot it sits in, for the link back to Harbor. It
+  keeps Harbor's own navy so it reads as a different product.
 */ -}}
-<aside class="relative overflow-hidden rounded-[1.75rem] bg-[#0f2a3a] p-8 text-[#e8f1f5] shadow-[0_24px_60px_-24px_rgb(15_42_58/0.7)] sm:p-10">
-  <div class="pointer-events-none absolute -right-10 -top-10 hidden text-[#1d4a63] sm:block" aria-hidden="true">{{ partial "icon.html" (dict "name" "anchor" "class" "h-56 w-56" "stroke" 1) }}</div>
-  <div class="relative max-w-xl">
-    <p class="eyebrow flex items-center gap-2 text-[#7fc4e3]">{{ partial "icon.html" (dict "name" "anchor" "class" "h-4 w-4" "stroke" 2) }}From the people at Harbor</p>
-    <h2 class="mt-4 text-[1.7rem] font-bold leading-tight tracking-tight text-white">Shellac is where we make things. Harbor is where we keep them.</h2>
-    <p class="mt-3 text-[17px] leading-relaxed text-[#b9d2de]">Harbor is our private notes app: notes, scans, web clips and search, on every device, with optional end-to-end encryption. We build Harbor in Shellac, every day. If you like how Shellac feels, you will like Harbor.</p>
-    <a href="{{ partial "harbor-url.html" . }}" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[15px] font-semibold text-[#0f2a3a] transition-transform duration-300 hover:-translate-y-0.5">Meet Harbor {{ partial "icon.html" (dict "name" "arrow" "class" "h-4 w-4" "stroke" 2.2) }}</a>
+<aside class="rounded-[1.75rem] bg-[#0f2a3a] p-8 text-[#e8f1f5] sm:p-12">
+  <div class="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
+    <div class="max-w-2xl">
+      <p class="flex items-center gap-2 text-[15px] font-semibold text-[#7fc4e3]">{{ partial "icon.html" (dict "name" "anchor" "class" "h-4 w-4" "stroke" 2) }}From the people at Harbor</p>
+      <h2 class="mt-3 text-[1.75rem] font-semibold leading-tight tracking-tight text-white">Shellac is where we make things. Harbor is where we keep them.</h2>
+      <p class="mt-3 text-[17px] leading-relaxed text-[#b9d2de]">Harbor is our private notes app: notes, scans, web clips and search, on every device, with optional end-to-end encryption. We build Harbor in Shellac, every day. If you like how Shellac feels, you will like Harbor.</p>
+    </div>
+    <a href="{{ partial "harbor-url.html" . }}" class="inline-flex items-center justify-self-start rounded-full bg-white px-5 py-2.5 text-[15px] font-medium text-[#0f2a3a] transition-colors hover:bg-[#e8f1f5]">Meet Harbor</a>
   </div>
 </aside>

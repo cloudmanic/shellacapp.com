@@ -12,23 +12,23 @@
   {{ partial "page-head.html" (dict "eyebrow" "Changelog" "size" "display" "title" (.Params.headline | default "Fresh coats.") "lede" (.Params.lede | default "Every release of Shellac, newest first. The Mac app updates itself, so you likely have the latest already.")) }}
   <div class="wrap mt-14">
     {{- range .Pages.ByDate.Reverse }}
-    <article id="v{{ .Params.version }}" class="reveal grid gap-6 border-t border-garnet/10 py-12 lg:grid-cols-12">
+    <article id="v{{ .Params.version }}" class="reveal grid gap-6 border-t border-line py-12 lg:grid-cols-12">
       <div class="lg:col-span-3">
         <div class="lg:sticky lg:top-24">
-          <p class="pill bg-garnet text-maple-light">Version {{ .Params.version }}</p>
+          <p class="pill bg-mist text-ink">Version {{ .Params.version }}</p>
           <p class="mt-3 text-[15px] text-ink-soft"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
           {{- with .Params.platforms }}<p class="mt-1 text-[14px] text-ink-soft/80">{{ . }}</p>{{ end }}
         </div>
       </div>
       <div class="lg:col-span-9">
-        <h2 class="title text-garnet">{{ .Title }}</h2>
+        <h2 class="title text-ink">{{ .Title }}</h2>
         <div class="prose-shellac prose mt-5">{{ .Content }}</div>
       </div>
     </article>
     {{- end }}
   </div>
   <div class="wrap-narrow mt-6 text-center text-[16px] text-ink-soft">
-    <p>Found a rough spot? <a class="font-semibold text-ruby underline decoration-ruby/30 underline-offset-4" href="/contact/">Tell us</a>. That's how the next coat gets better.</p>
+    <p>Found a rough spot? <a class="link" href="/contact/">Tell us</a>. That's how the next coat gets better.</p>
   </div>
 </section>
 {{ partial "close.html" (dict "spot" "changelog-close") }}
