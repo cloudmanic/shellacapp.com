@@ -456,18 +456,40 @@ for (const [name, [w, h]] of Object.entries(COMPACT)) {
   };
 }
 
-// The card that social sites show when someone shares a link: the line, and the app.
-SCENES['og'] = () => `<div id="shot" style="position:relative;width:1200px;height:630px;overflow:hidden;background:#fdf9f5;font-family:var(--ui)">
-  <img src="../assets/images/photos/maple.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(253,249,245,.97) 0%,rgba(253,249,245,.93) 36%,rgba(253,249,245,0) 60%)"></div>
-  <div style="position:absolute;left:64px;top:60px;width:480px">
-    <div style="display:flex;align-items:center;gap:16px"><img src="../assets/images/icon.png" alt="" style="width:72px;height:72px;border-radius:17px;box-shadow:0 10px 24px rgba(54,2,1,.3)"><span style="font-size:34px;font-weight:700;letter-spacing:-.02em;color:#360201">Shellac</span></div>
-    <div style="margin-top:44px;font-size:70px;line-height:1.02;font-weight:700;letter-spacing:-.035em;color:#360201">The finish coat for your <span style="color:#971c01">shells.</span></div>
-    <div style="margin-top:26px;font-size:25px;line-height:1.4;color:#6b4a3c;letter-spacing:-.01em">Every terminal and coding agent, on every machine, in one calm window.</div>
-    <div style="margin-top:34px;font-size:19px;font-weight:600;color:#360201">Free for Mac, iPhone and iPad</div>
+// The cards that social sites show when someone shares a link. They follow the site's
+// flat look: white, near-black type, one accent, and the app on a light gray stage.
+const OG_INK = '#1d1d1f';
+const OG_SOFT = '#6e6e73';
+const OG_ACCENT = '#b5460f';
+const OG_MIST = '#f5f5f7';
+
+// The brand mark in the top left corner of every card.
+const ogBrand = () => `<div style="position:absolute;left:64px;top:60px;display:flex;align-items:center;gap:14px"><img src="../assets/images/icon.png" alt="" style="width:56px;height:56px;border-radius:13px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 16px -6px rgba(0,0,0,.25)"><span style="font-size:30px;font-weight:600;letter-spacing:-.02em;color:${OG_INK}">Shellac</span></div>`;
+
+// The gray stage on the right half of every card.
+const ogStage = (inner = '') => `<div style="position:absolute;left:600px;top:32px;width:568px;height:566px;border-radius:32px;background:${OG_MIST};overflow:hidden">${inner}</div>`;
+
+// The main card: the line, and the app on the stage.
+SCENES['og'] = () => `<div id="shot" style="position:relative;width:1200px;height:630px;overflow:hidden;background:#fff;font-family:var(--ui)">
+  ${ogBrand()}
+  <div style="position:absolute;left:64px;top:196px;width:500px">
+    <div style="font-size:66px;line-height:1.04;font-weight:600;letter-spacing:-.03em;color:${OG_INK}">The finish coat for your shells.</div>
+    <div style="margin-top:24px;font-size:25px;line-height:1.4;color:${OG_SOFT};letter-spacing:-.01em">Every terminal and coding agent, on every machine, in one calm window.</div>
+    <div style="margin-top:30px;font-size:21px;font-weight:600;color:${OG_ACCENT}">Free for Mac, iPhone and iPad</div>
   </div>
-  <div style="position:absolute;left:590px;top:92px;transform:scale(.68);transform-origin:top left;filter:drop-shadow(0 40px 60px rgba(26,8,1,.5))">${SCENES['mac-agents-s']().replace('id="shot"', '')}</div>
+  ${ogStage(`<div style="position:absolute;left:44px;top:92px;transform:scale(.62);transform-origin:top left;filter:drop-shadow(0 18px 30px rgba(0,0,0,.22))">${SCENES['mac-agents-s']().replace('id="shot"', '')}</div>`)}
 </div>`;
+
+// The blank card the site build fills in for each page: a label and a title on the left,
+// a picture on the stage. The address sits at the bottom left.
+SCENES['og-base'] = () => `<div id="shot" style="position:relative;width:1200px;height:630px;overflow:hidden;background:#fff;font-family:var(--ui)">
+  ${ogBrand()}
+  <div style="position:absolute;left:64px;bottom:56px;font-size:22px;color:${OG_SOFT};letter-spacing:-.01em">shellacapp.com</div>
+  ${ogStage()}
+</div>`;
+
+// The shape of the stage, white on black, so the build can cut a photo to its rounded corners.
+SCENES['og-mask'] = () => `<div id="shot" style="width:568px;height:566px;background:#000"><div style="width:100%;height:100%;border-radius:32px;background:#fff"></div></div>`;
 
 // Shows the scene named in the address, or a list of every scene.
 const wanted = new URLSearchParams(location.search).get('scene');

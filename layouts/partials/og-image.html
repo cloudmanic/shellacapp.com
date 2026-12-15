@@ -1,0 +1,61 @@
+{{- /*
+  og-image.html
+  shellacapp.com
+
+  Created on 2026-12-15.
+  Copyright © 2026 Cloudmanic Labs, LLC. All rights reserved.
+
+  Draws the picture social sites show when someone shares a page, and returns its
+  address. The home page uses the hand-made card in images/shots/og.png. Every other page
+  gets the blank card (og-base.png) with a short label and the page's title on the left,
+  and on the gray stage at the right: the feature's own screenshot, the post's cover
+  photo, or a screenshot of the app.
+*/ -}}
+{{- $out := "" -}}
+{{- if .IsHome -}}
+  {{- with resources.Get "images/shots/og.png" }}{{ $out = (.Resize "1200x jpg q88").RelPermalink }}{{ end -}}
+{{- else -}}
+  {{- $font := resources.Get "fonts/InterDisplay-SemiBold.ttf" -}}
+  {{- $card := (resources.Get "images/shots/og-base.png").Resize "1200x png" -}}
+
+  {{- /* The label names the part of the site; the title is the page's own line. */ -}}
+  {{- $label := .Title -}}
+  {{- $title := .Params.headline | default .Title -}}
+  {{- if and (eq .Section "compare") .IsPage }}{{ $label = "Compare" }}{{ $title = .Title }}{{ end -}}
+  {{- if and (eq .Section "help") .IsPage }}{{ $label = "Help" }}{{ $title = .Title }}{{ end -}}
+  {{- if and (eq .Section "blog") .IsPage }}{{ $label = "Shop notes" }}{{ $title = .Title }}{{ end -}}
+  {{- if and (eq .Section "blog") .IsSection }}{{ $label = "Shop notes" }}{{ end -}}
+
+  {{- /* Long titles get smaller type so they still fit in four lines. */ -}}
+  {{- $len := len $title -}}
+  {{- $size := cond (le $len 28) 60 (cond (le $len 48) 52 (cond (le $len 66) 44 38)) -}}
+
+  {{- /* The title is drawn on a clear box as wide as the left column, so it wraps there
+         and not at the edge of the whole card. */ -}}
+  {{- $box := ($card.Crop "500x330 TopLeft").Filter (images.Opacity 0) -}}
+  {{- $box = $box.Filter (images.Text $title (dict "font" $font "size" $size "color" "#1d1d1f" "linespacing" (div $size 6) "x" 0 "y" 0)) -}}
+
+  {{- $filters := slice
+    (images.Text $label (dict "font" $font "size" 26 "color" "#b5460f" "x" 64 "y" 196))
+    (images.Overlay $box 64 240)
+  -}}
+
+  {{- /* The picture on the stage. The stage is 568 by 566 at 600, 32. */ -}}
+  {{- $cover := "" -}}
+  {{- with .Params.cover }}{{ $cover = resources.Get (printf "images/photos/%s.jpg" .) }}{{ end -}}
+  {{- if $cover -}}
+    {{- $mask := (resources.Get "images/shots/og-mask.png").Resize "568x566 png" -}}
+    {{- $photo := ($cover.Fill "568x566 Center png").Filter (images.Mask $mask) -}}
+    {{- $filters = $filters | append (images.Overlay $photo 600 32) -}}
+  {{- else -}}
+    {{- $shot := resources.Get (printf "images/shots/%s.png" (.Params.shot | default "mac-agents-s")) -}}
+    {{- $pic := $shot.Resize "488x png" -}}
+    {{- if gt $pic.Height 486 }}{{ $pic = $shot.Resize "x486 png" }}{{ end -}}
+    {{- $x := add 600 (div (sub 568 $pic.Width) 2) -}}
+    {{- $y := add 32 (div (sub 566 $pic.Height) 2) -}}
+    {{- $filters = $filters | append (images.Overlay $pic $x $y) -}}
+  {{- end -}}
+
+  {{- $out = (($card.Filter $filters).Resize "1200x jpg q85").RelPermalink -}}
+{{- end -}}
+{{- return $out -}}
