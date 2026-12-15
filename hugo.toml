@@ -34,7 +34,7 @@ timeout = "120s"
 
   # The App Store address. While this is empty, the iPhone and iPad buttons open the
   # "in review" note.
-  iosAppStoreURL = ""
+  iosAppStoreURL = "https://apps.apple.com/app/id6846345030"
 
   # Where the contact form posts. While this is empty, the form opens the visitor's own
   # mail program with the message filled in.
