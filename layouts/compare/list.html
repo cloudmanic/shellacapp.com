@@ -12,9 +12,9 @@
   {{ partial "page-head.html" (dict "eyebrow" "Compare" "size" "display" "title" (.Params.headline | default "An honest look at the other tools.") "lede" (.Params.lede | default "We'd rather you pick the right tool than pick ours. Here is how Shellac sits next to the tools people ask us about, with what each one does well.")) }}
   <div class="wrap mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
     {{- range $i, $p := .Pages.ByWeight }}
-    <a class="card reveal group flex flex-col p-7 transition-transform duration-300 hover:-translate-y-1" style="--reveal-delay:{{ mul (mod $i 3) 0.05 }}s" href="{{ $p.RelPermalink }}">
-      <p class="text-[13px] font-semibold uppercase tracking-wider text-amber-deep">{{ $p.Params.category }}</p>
-      <h2 class="mt-2 text-[24px] font-bold tracking-tight text-garnet">Shellac <span class="font-medium text-ink-soft">vs</span> {{ $p.Params.competitor }}</h2>
+    <a class="card reveal group flex flex-col p-7" style="--reveal-delay:{{ mul (mod $i 3) 0.05 }}s" href="{{ $p.RelPermalink }}">
+      <p class="text-[14px] font-semibold text-accent">{{ $p.Params.category }}</p>
+      <h2 class="mt-2 text-[24px] font-semibold tracking-tight text-ink">Shellac <span class="font-medium text-ink-soft">vs</span> {{ $p.Params.competitor }}</h2>
       <p class="mt-3 flex-1 text-[16px] leading-relaxed text-ink-soft">{{ $p.Params.verdict | truncate 170 }}</p>
       <span class="link-arrow mt-5">Read the comparison</span>
     </a>

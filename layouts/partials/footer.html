@@ -7,74 +7,69 @@
 
   The bottom of every page: the links, a word about Harbor, and the small print.
 */ -}}
-<footer class="surface-walnut grain on-dark">
-  <div class="wrap pb-10 pt-20">
-    <div class="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
+<footer class="border-t border-line/70 bg-mist text-[13px]">
+  <div class="wrap pb-10 pt-14">
+    <div class="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
       <div class="max-w-sm">
-        <a href="/" class="flex items-center gap-3" aria-label="Shellac home">
-          {{ partial "img.html" (dict "src" "images/icon.png" "alt" "" "class" "h-10 w-10 rounded-[10px]" "widths" (slice 80 160) "sizes" "40px") }}
-          <span class="text-2xl font-bold tracking-tight text-gloss">Shellac</span>
+        <a href="/" class="flex items-center gap-2.5" aria-label="Shellac home">
+          {{ partial "img.html" (dict "src" "images/icon.png" "alt" "" "class" "h-8 w-8 rounded-[8px]" "widths" (slice 64 128) "sizes" "32px") }}
+          <span class="text-[17px] font-semibold tracking-tight text-ink">Shellac</span>
         </a>
-        <p class="mt-5 text-[17px] leading-relaxed text-gloss/70">The finish coat for your shells. A calm, native Mac and iPhone app for every terminal and coding agent you run. A client for Herdr Core. Free.</p>
-        <a href="{{ partial "harbor-url.html" "footer" }}" class="group mt-7 flex items-start gap-3 rounded-2xl bg-gloss/[0.06] p-4 ring-1 ring-inset ring-gloss/10 transition-colors hover:bg-gloss/[0.1]">
-          <span class="mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[#0f2a3a] text-[#7fc4e3]">{{ partial "icon.html" (dict "name" "anchor" "class" "h-5 w-5" "stroke" 1.9) }}</span>
-          <span class="text-[14px] leading-snug text-gloss/70"><span class="block font-semibold text-gloss">Made by the people at Harbor <span class="inline-block transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span></span>The private notes app you own for life. We build it in Shellac.</span>
-        </a>
+        <p class="mt-4 leading-relaxed text-ink-soft">The finish coat for your shells. A calm, native Mac and iPhone app for every terminal and coding agent you run. A client for Herdr Core. Free.</p>
+        <p class="mt-4 leading-relaxed text-ink-soft">Made by the people at Harbor, the private notes app you own for life. We build it in Shellac. <a class="link-arrow" href="{{ partial "harbor-url.html" "footer" }}">Visit Harbor</a></p>
       </div>
       <nav class="grid grid-cols-2 gap-8 sm:grid-cols-4" aria-label="Footer">
         <div>
-          <h2 class="eyebrow text-maple">Shellac</h2>
-          <ul class="mt-4 space-y-2.5 text-[15px] text-gloss/70">
-            <li><a class="hover:text-gloss" href="/features/">Features</a></li>
-            <li><a class="hover:text-gloss" href="/download/">Download</a></li>
-            <li><a class="hover:text-gloss" href="/herdr-core/">For Herdr Core</a></li>
-            <li><a class="hover:text-gloss" href="/why/">Why Shellac</a></li>
-            <li><a class="hover:text-gloss" href="/changelog/">Fresh coats</a></li>
+          <h2 class="font-semibold text-ink">Shellac</h2>
+          <ul class="mt-3 space-y-2.5 text-ink-soft">
+            <li><a class="hover:text-ink hover:underline" href="/features/">Features</a></li>
+            <li><a class="hover:text-ink hover:underline" href="/download/">Download</a></li>
+            <li><a class="hover:text-ink hover:underline" href="/herdr-core/">For Herdr Core</a></li>
+            <li><a class="hover:text-ink hover:underline" href="/why/">Why Shellac</a></li>
+            <li><a class="hover:text-ink hover:underline" href="/changelog/">Fresh coats</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="eyebrow text-maple">Features</h2>
-          <ul class="mt-4 space-y-2.5 text-[15px] text-gloss/70">
+          <h2 class="font-semibold text-ink">Features</h2>
+          <ul class="mt-3 space-y-2.5 text-ink-soft">
             {{- range (where site.RegularPages "Section" "features").ByWeight }}
-            <li><a class="hover:text-gloss" href="{{ .RelPermalink }}">{{ .Params.short | default .Title }}</a></li>
+            <li><a class="hover:text-ink hover:underline" href="{{ .RelPermalink }}">{{ .Params.short | default .Title }}</a></li>
             {{- end }}
           </ul>
         </div>
         <div>
-          <h2 class="eyebrow text-maple">Compare</h2>
-          <ul class="mt-4 space-y-2.5 text-[15px] text-gloss/70">
+          <h2 class="font-semibold text-ink">Compare</h2>
+          <ul class="mt-3 space-y-2.5 text-ink-soft">
             {{- range first 7 (where site.RegularPages "Section" "compare").ByWeight }}
-            <li><a class="hover:text-gloss" href="{{ .RelPermalink }}">{{ .Params.short | default .Title }}</a></li>
+            <li><a class="hover:text-ink hover:underline" href="{{ .RelPermalink }}">{{ .Params.short | default .Title }}</a></li>
             {{- end }}
-            <li><a class="font-medium text-maple hover:text-maple-light" href="/compare/">All comparisons</a></li>
+            <li><a class="text-accent hover:underline" href="/compare/">All comparisons</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="eyebrow text-maple">Shop</h2>
-          <ul class="mt-4 space-y-2.5 text-[15px] text-gloss/70">
-            <li><a class="hover:text-gloss" href="/blog/">Shop notes</a></li>
-            <li><a class="hover:text-gloss" href="/help/">Help</a></li>
-            <li><a class="hover:text-gloss" href="/contact/">Contact</a></li>
-            <li><a class="hover:text-gloss" href="/about/">About</a></li>
-            <li><a class="hover:text-gloss" href="/press/">Press</a></li>
+          <h2 class="font-semibold text-ink">Shop</h2>
+          <ul class="mt-3 space-y-2.5 text-ink-soft">
+            <li><a class="hover:text-ink hover:underline" href="/blog/">Shop notes</a></li>
+            <li><a class="hover:text-ink hover:underline" href="/help/">Help</a></li>
+            <li><a class="hover:text-ink hover:underline" href="/contact/">Contact</a></li>
+            <li><a class="hover:text-ink hover:underline" href="/about/">About</a></li>
+            <li><a class="hover:text-ink hover:underline" href="/press/">Press</a></li>
             {{- with site.Params.repoURL }}
-            <li><a class="hover:text-gloss" href="{{ . }}" rel="noopener">GitHub</a></li>
+            <li><a class="hover:text-ink hover:underline" href="{{ . }}" rel="noopener">GitHub</a></li>
             {{- end }}
           </ul>
         </div>
       </nav>
     </div>
 
-    <p class="mt-20 text-center text-[clamp(1.6rem,4vw,2.75rem)] font-bold tracking-tight"><span class="text-honey">Polished. Persistent. Yours.</span></p>
-
-    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-gloss/10 pt-7 text-[12.5px] text-gloss/45 sm:flex-row">
-      <p>&copy; {{ now.Year }} &middot; A <a class="underline decoration-gloss/25 underline-offset-2 hover:text-gloss/80" href="{{ site.Params.cloudmanicURL }}" rel="noopener">Cloudmanic Labs</a> project. Made with care in Newberg, Oregon.</p>
+    <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 text-[12px] text-ink-faint sm:flex-row">
+      <p>Copyright &copy; {{ now.Year }} <a class="hover:text-ink hover:underline" href="{{ site.Params.cloudmanicURL }}" rel="noopener">Cloudmanic Labs</a>. Made with care in Newberg, Oregon.</p>
       <p class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
-        <a class="hover:text-gloss/80" href="/privacy/">Privacy</a>
-        <a class="hover:text-gloss/80" href="/blog/index.xml">RSS</a>
-        <a class="hover:text-gloss/80" href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+        <a class="hover:text-ink hover:underline" href="/privacy/">Privacy</a>
+        <a class="hover:text-ink hover:underline" href="/blog/index.xml">RSS</a>
+        <a class="hover:text-ink hover:underline" href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
       </p>
     </div>
-    <p class="mt-4 text-center text-[12px] text-gloss/35 sm:text-left">Herdr Core is a separate project by the Herdr team and is not made by Cloudmanic Labs. Claude Code, Codex and other names belong to their owners.</p>
+    <p class="mt-3 text-center text-[12px] text-ink-faint sm:text-left">Herdr Core is a separate project by the Herdr team and is not made by Cloudmanic Labs. Claude Code, Codex and other names belong to their owners.</p>
   </div>
 </footer>

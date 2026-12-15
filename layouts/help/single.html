@@ -11,20 +11,20 @@
 <div class="bg-paper pb-24 sm:pb-32">
   <div class="wrap grid gap-12 pt-12 sm:pt-16 lg:grid-cols-12">
     <article class="lg:col-span-8">
-      <nav aria-label="Breadcrumb" class="text-[14px] text-ink-soft"><a class="font-semibold text-amber-deep hover:text-ruby" href="/help/">Help</a> <span class="text-ink-soft/40" aria-hidden="true">/</span> {{ .Params.group }}</nav>
-      <h1 class="headline mt-5 text-balance text-garnet">{{ .Title }}</h1>
+      <nav aria-label="Breadcrumb" class="text-[14px] text-ink-soft"><a class="text-accent hover:underline" href="/help/">Help</a> <span class="text-ink-faint" aria-hidden="true">/</span> {{ .Params.group }}</nav>
+      <h1 class="headline mt-5 text-balance text-ink">{{ .Title }}</h1>
       <div class="prose-shellac prose mt-8">{{ .Content }}</div>
-      <div class="mt-14 rounded-2xl bg-gloss p-6 ring-1 ring-inset ring-garnet/[0.06] sm:flex sm:items-center sm:justify-between sm:gap-6">
-        <p class="text-[17px] text-ink"><strong class="text-garnet">Did this not answer it?</strong> Tell us what's missing. We read every message.</p>
-        <a class="btn btn-garnet btn-sm mt-4 flex-none sm:mt-0" href="/contact/">Contact us</a>
+      <div class="mt-14 rounded-2xl bg-mist p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <p class="text-[17px] text-ink"><strong class="text-ink">Did this not answer it?</strong> Tell us what's missing. We read every message.</p>
+        <a class="btn btn-primary btn-sm mt-4 flex-none sm:mt-0" href="/contact/">Contact us</a>
       </div>
     </article>
     <aside class="lg:col-span-4">
       <div class="lg:sticky lg:top-24">
-        <h2 class="eyebrow text-ink-soft">{{ .Params.group }}</h2>
-        <ul class="mt-4 space-y-1 border-l border-garnet/10">
+        <h2 class="text-[21px] font-semibold tracking-tight text-ink">{{ .Params.group }}</h2>
+        <ul class="mt-4 space-y-1 border-l border-line">
           {{- range (where .CurrentSection.Pages "Params.group" .Params.group).ByWeight }}
-          <li><a class="-ml-px block border-l-2 py-1.5 pl-4 text-[16px] {{ if eq .RelPermalink $.RelPermalink }}border-amber font-semibold text-garnet{{ else }}border-transparent text-ink-soft hover:border-garnet/30 hover:text-garnet{{ end }}" {{ if eq .RelPermalink $.RelPermalink }}aria-current="page"{{ end }} href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          <li><a class="-ml-px block border-l-2 py-1.5 pl-4 text-[16px] {{ if eq .RelPermalink $.RelPermalink }}border-accent font-semibold text-ink{{ else }}border-transparent text-ink-soft hover:border-ink/30 hover:text-ink{{ end }}" {{ if eq .RelPermalink $.RelPermalink }}aria-current="page"{{ end }} href="{{ .RelPermalink }}">{{ .Title }}</a></li>
           {{- end }}
         </ul>
         <p class="mt-8"><a class="link-arrow" href="/help/">All help pages</a></p>

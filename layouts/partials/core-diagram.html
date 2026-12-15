@@ -9,33 +9,33 @@
   middle, and Herdr Core with your terminals on each machine.
 */ -}}
 <figure class="reveal" style="--reveal-delay:.1s" aria-label="How Shellac connects to your machines">
-  <div class="rounded-[2rem] bg-gloss p-5 ring-1 ring-inset ring-garnet/[0.06] sm:p-7">
-    <div class="rounded-2xl bg-white p-5 shadow-[0_0_0_1px_rgb(54_2_1/0.06),0_12px_30px_-14px_rgb(54_2_1/0.2)]">
-      <p class="eyebrow text-ink-soft">On your desk and in your pocket</p>
+  <div class="rounded-[2rem] bg-mist p-5 sm:p-7">
+    <div class="rounded-2xl bg-white p-5">
+      <p class="caption">On your desk and in your pocket</p>
       <div class="mt-3 flex items-center gap-3">
         {{ partial "img.html" (dict "src" "images/icon.png" "alt" "" "class" "h-12 w-12 rounded-xl" "widths" (slice 96 192) "sizes" "48px") }}
         <div>
-          <p class="text-[19px] font-bold tracking-tight text-garnet">Shellac</p>
+          <p class="text-[19px] font-semibold tracking-tight text-ink">Shellac</p>
           <p class="text-[14px] text-ink-soft">Mac, iPhone and iPad. The window you look through.</p>
         </div>
       </div>
     </div>
 
     <div class="flex items-center justify-center gap-3 py-3 text-[13px] font-semibold text-ink-soft">
-      <span class="h-7 w-px bg-garnet/20"></span>
-      <span class="pill bg-white text-garnet ring-1 ring-inset ring-garnet/10">{{ partial "icon.html" (dict "name" "key" "class" "h-3.5 w-3.5" "stroke" 2) }}Your own SSH. Nothing in between.</span>
-      <span class="h-7 w-px bg-garnet/20"></span>
+      <span class="h-7 w-px bg-line"></span>
+      <span class="pill bg-white font-medium text-ink-soft">{{ partial "icon.html" (dict "name" "key" "class" "h-3.5 w-3.5" "stroke" 2) }}Your own SSH. Nothing in between.</span>
+      <span class="h-7 w-px bg-line"></span>
     </div>
 
     <div class="grid gap-3 sm:grid-cols-3">
       {{- range (slice (slice "MacBook" "mac" "2 agents") (slice "Studio" "mac" "3 agents") (slice "Frankfurt" "server" "1 agent")) }}
-      <div class="rounded-2xl bg-walnut p-4 text-gloss shadow-[0_12px_30px_-14px_rgb(26_8_1/0.6)]">
-        <div class="flex items-center gap-2 text-[14px] font-semibold">{{ partial "icon.html" (dict "name" (index . 1) "class" "h-4 w-4 text-maple") }}{{ index . 0 }}</div>
-        <div class="mt-3 rounded-xl bg-gloss/[0.07] px-3 py-2.5 ring-1 ring-inset ring-gloss/10">
-          <p class="text-[13px] font-semibold text-maple">Herdr Core</p>
-          <p class="mt-0.5 text-[12px] text-gloss/60">Keeps terminals running</p>
+      <div class="rounded-2xl bg-coal p-4 text-mist">
+        <div class="flex items-center gap-2 text-[14px] font-semibold">{{ partial "icon.html" (dict "name" (index . 1) "class" "h-4 w-4 text-accent-light") }}{{ index . 0 }}</div>
+        <div class="mt-3 rounded-xl bg-white/[0.06] px-3 py-2.5">
+          <p class="text-[13px] font-semibold text-accent-light">Herdr Core</p>
+          <p class="mt-0.5 text-[12px] text-ink-faint">Keeps terminals running</p>
         </div>
-        <p class="mt-3 flex items-center gap-1.5 font-mono text-[11.5px] text-gloss/60"><span class="dot dot-live bg-[#51cf66]"></span>{{ index . 2 }}</p>
+        <p class="mt-3 flex items-center gap-1.5 font-mono text-[11.5px] text-ink-faint"><span class="dot dot-live bg-[#51cf66]"></span>{{ index . 2 }}</p>
       </div>
       {{- end }}
     </div>

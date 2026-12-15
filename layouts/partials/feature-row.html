@@ -10,21 +10,21 @@
 */ -}}
 <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
   <div class="reveal lg:col-span-5 {{ if .flip }}lg:order-2{{ end }}">
-    <p class="eyebrow text-amber-deep">{{ .eyebrow }}</p>
-    <h2 class="headline mt-4 text-garnet">{{ .title }}</h2>
+    <p class="eyebrow text-accent">{{ .eyebrow }}</p>
+    <h2 class="headline mt-4 text-ink">{{ .title }}</h2>
     <p class="lede mt-5 text-ink-soft">{{ .text | safeHTML }}</p>
     {{- with .points }}
-    <ul class="mt-6 space-y-3 text-[17px] text-ink">
+    <ul class="mt-7 space-y-3 text-[17px] text-ink">
       {{- range . }}
-      <li class="flex gap-3"><span class="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-maple/30 text-garnet">{{ partial "icon.html" (dict "name" "check" "class" "h-3 w-3" "stroke" 3) }}</span><span>{{ . | safeHTML }}</span></li>
+      <li class="flex gap-3"><span class="tick">{{ partial "icon.html" (dict "name" "check" "class" "h-[18px] w-[18px]" "stroke" 2.2) }}</span><span>{{ . | safeHTML }}</span></li>
       {{- end }}
     </ul>
     {{- end }}
     {{- with .link }}
-    <p class="mt-7"><a class="link-arrow" href="{{ . }}">{{ $.linkText | default "Read more" }}</a></p>
+    <p class="mt-8"><a class="link-arrow text-[17px]" href="{{ . }}">{{ $.linkText | default "Read more" }}</a></p>
     {{- end }}
   </div>
-  <div class="reveal lg:col-span-7 {{ if .flip }}lg:order-1{{ end }}" style="--reveal-delay:.12s">
-    {{ partial "img.html" (dict "src" (printf "images/shots/%s.png" .shot) "alt" .alt "class" "shot" "sizes" "(min-width: 1024px) 58vw, 94vw") }}
+  <div class="stage reveal lg:col-span-7 {{ if .flip }}lg:order-1{{ end }}" style="--reveal-delay:.12s">
+    {{ partial "img.html" (dict "src" (printf "images/shots/%s.png" .shot) "alt" .alt "class" "shot" "sizes" "(min-width: 1024px) 52vw, 90vw") }}
   </div>
 </div>

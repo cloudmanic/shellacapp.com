@@ -10,8 +10,8 @@
 {{ define "main" }}
 <section class="bg-paper">
   <div class="wrap pt-14 text-center sm:pt-20">
-    <p class="eyebrow reveal text-amber-deep">{{ .Params.eyebrow }}</p>
-    <h1 class="display reveal mx-auto mt-5 max-w-4xl text-garnet">{{ .Params.headline | default .Title }}</h1>
+    <p class="eyebrow reveal text-accent">{{ .Params.eyebrow }}</p>
+    <h1 class="display reveal mx-auto mt-5 max-w-4xl text-ink">{{ .Params.headline | default .Title }}</h1>
     <p class="lede reveal mx-auto mt-6 max-w-2xl text-ink-soft">{{ .Params.lede }}</p>
     <div class="reveal mt-9">{{ partial "buttons.html" (dict "spot" "features-hero") }}</div>
   </div>
@@ -30,7 +30,7 @@
   </div>
 </section>
 {{- with .Content }}
-<section class="surface-gloss border-t border-garnet/[0.06]">
+<section class="bg-mist">
   <div class="wrap-narrow py-20 sm:py-28"><div class="prose-shellac prose reveal">{{ . }}</div></div>
 </section>
 {{- end }}

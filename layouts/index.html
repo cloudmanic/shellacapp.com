@@ -10,71 +10,61 @@
 */ -}}
 {{ define "main" }}
 
-{{- /* ---------- The top: the line, the buttons, the picture ---------- */ -}}
-<section class="relative overflow-hidden">
-  <div class="wrap pt-14 text-center sm:pt-20">
-    <a href="/herdr-core/" class="pill reveal bg-garnet/[0.06] text-garnet ring-1 ring-inset ring-garnet/10 transition-colors hover:bg-garnet/[0.1]">
-      <span class="dot dot-live bg-amber"></span>
-      <span><span class="hidden sm:inline">The native </span>Mac and iPhone client for Herdr Core</span>
-      <span aria-hidden="true">&rarr;</span>
-    </a>
-    <h1 class="display reveal mx-auto mt-7 max-w-5xl text-garnet" style="--reveal-delay:.05s">The finish coat <br class="hidden sm:block">for your <span class="text-shellac">shells.</span></h1>
-    <p class="lede reveal mx-auto mt-7 max-w-2xl text-ink-soft" style="--reveal-delay:.1s">Shellac is a calm, native app for every terminal and coding agent you run, on your Mac, your servers and your phone. Nothing underneath changes. Everything on top gets better.</p>
-    <div class="reveal mt-9" style="--reveal-delay:.15s">{{ partial "buttons.html" (dict "spot" "hero") }}</div>
-    <p class="reveal mt-5 text-[14px] text-ink-soft/80" style="--reveal-delay:.2s">Free{{ if site.Params.repoURL }} and open source{{ end }}. No account. Needs macOS {{ site.Params.minMacOS }} or later and Herdr Core. Shellac can install Core for you.</p>
+{{- /* ---------- The top: the icon, the line, the buttons, the picture ---------- */ -}}
+<section class="bg-paper">
+  <div class="wrap pt-16 text-center sm:pt-24">
+    {{ partial "img.html" (dict "src" "images/icon.png" "alt" "" "class" "app-icon reveal mx-auto h-[72px] w-[72px] sm:h-20 sm:w-20" "widths" (slice 160 320) "sizes" "80px" "eager" true) }}
+    <p class="reveal mt-7" style="--reveal-delay:.04s"><a href="/herdr-core/" class="link-arrow eyebrow">The native client for Herdr Core</a></p>
+    <h1 class="display reveal mx-auto mt-3 max-w-4xl text-ink" style="--reveal-delay:.08s">The finish coat <br class="hidden sm:block">for your shells.</h1>
+    <p class="lede reveal mx-auto mt-6 max-w-2xl text-ink-soft" style="--reveal-delay:.12s">Shellac is a calm, native app for every terminal and coding agent you run, on your Mac, your servers and your phone. Nothing underneath changes. Everything on top gets better.</p>
+    <div class="reveal mt-9" style="--reveal-delay:.16s">{{ partial "buttons.html" (dict "spot" "hero") }}</div>
+    <p class="reveal mt-5 text-[14px] text-ink-faint" style="--reveal-delay:.2s">Free{{ if site.Params.repoURL }} and open source{{ end }}. No account. Needs macOS {{ site.Params.minMacOS }} or later and Herdr Core. Shellac can install Core for you.</p>
   </div>
 
-  <div class="relative mt-14 sm:mt-20">
-    <div class="absolute inset-x-0 bottom-0 top-[34%] overflow-hidden" aria-hidden="true">
-      {{ partial "img.html" (dict "src" "images/photos/maple.jpg" "alt" "" "class" "h-full w-full object-cover" "sizes" "100vw" "widths" (slice 800 1536) "eager" true) }}
-      <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-paper to-transparent"></div>
-      <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-garnet/20 to-transparent"></div>
-    </div>
-    <div class="wrap relative pb-16 sm:pb-24">
-      <div class="reveal relative mx-auto max-w-[1180px]" style="--reveal-delay:.2s">
-        {{ partial "img.html" (dict "src" "images/shots/mac-main.png" "alt" "Shellac on a Mac: a sidebar of projects and spaces across three machines, with Claude Code working in one pane, a passing test run and a server log beside it" "class" "shot" "sizes" "(min-width: 1280px) 1180px, 94vw" "eager" true) }}
-        <div class="absolute -bottom-[7%] right-[-2%] w-[21%] min-w-[92px] sm:right-[-3%]">
-          {{ partial "img.html" (dict "src" "images/shots/iphone-chat.png" "alt" "Shellac on an iPhone, showing the same agent as a chat" "class" "shot" "sizes" "(min-width: 1280px) 250px, 21vw" "widths" (slice 240 480 804) "eager" true) }}
-        </div>
+  <div class="wrap pb-20 pt-16 sm:pb-28 sm:pt-20">
+    <div class="reveal relative mx-auto max-w-[1120px]" style="--reveal-delay:.2s">
+      {{ partial "img.html" (dict "src" "images/shots/mac-main.png" "alt" "Shellac on a Mac: a sidebar of projects and spaces across three machines, with Claude Code working in one pane, a passing test run and a server log beside it" "class" "shot" "sizes" "(min-width: 1200px) 1120px, 94vw" "eager" true) }}
+      <div class="absolute -bottom-[7%] right-[-2%] w-[21%] min-w-[92px] sm:right-[-3%]">
+        {{ partial "img.html" (dict "src" "images/shots/iphone-chat.png" "alt" "Shellac on an iPhone, showing the same agent as a chat" "class" "shot" "sizes" "(min-width: 1200px) 240px, 21vw" "widths" (slice 240 480 804) "eager" true) }}
       </div>
     </div>
   </div>
 </section>
 
 {{- /* ---------- Which agents ---------- */ -}}
-<section class="border-b border-garnet/[0.07] bg-paper">
-  <div class="wrap flex flex-col items-center gap-x-10 gap-y-4 py-9 text-center lg:flex-row lg:justify-between lg:text-left">
-    <p class="text-[15px] font-medium text-ink-soft">Runs any agent that runs in a terminal.</p>
-    <ul class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-[17px] font-semibold tracking-tight text-garnet/80">
+<section class="border-y border-line/70 bg-paper">
+  <div class="wrap flex flex-col items-center gap-x-10 gap-y-4 py-8 text-center lg:flex-row lg:justify-between lg:text-left">
+    <p class="text-[15px] text-ink-soft">Runs any agent that runs in a terminal.</p>
+    <ul class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-[17px] font-semibold tracking-tight text-ink">
       <li>Claude Code</li>
       <li>Codex</li>
       <li>Gemini</li>
       <li>OpenCode</li>
       <li>Pi</li>
-      <li class="font-medium text-ink-soft">and plain shells</li>
+      <li class="font-normal text-ink-soft">and plain shells</li>
     </ul>
   </div>
 </section>
 
 {{- /* ---------- The problem ---------- */ -}}
-<section class="surface-walnut grain">
-  <div class="wrap grid gap-12 py-24 sm:py-32 lg:grid-cols-12 lg:gap-16">
+<section class="bg-night">
+  <div class="wrap grid gap-12 py-28 sm:py-40 lg:grid-cols-12 lg:gap-16">
     <div class="lg:col-span-7">
-      <p class="eyebrow reveal text-maple">The problem</p>
-      <h2 class="headline reveal mt-5 text-gloss">Agents were supposed to save you time. <span class="text-honey">Instead, you babysit them.</span></h2>
+      <p class="eyebrow reveal text-accent-light">The problem</p>
+      <h2 class="headline reveal mt-4 text-mist">Agents were supposed to save you time. <span class="text-ink-faint">Instead, you babysit them.</span></h2>
     </div>
-    <div class="reveal space-y-5 text-[19px] leading-relaxed text-gloss/75 lg:col-span-5 lg:pt-12" style="--reveal-delay:.1s">
+    <div class="reveal space-y-5 text-[19px] leading-relaxed text-ink-faint lg:col-span-5 lg:pt-14" style="--reveal-delay:.1s">
       <p>Six Claude Codes. Three machines. One tmux session you're scared to touch.</p>
       <p>You close the laptop and the work stops. You sit down to dinner and wonder which one is stuck, waiting on a "yes."</p>
       <p>That's not help. That's a second job.</p>
-      <p class="font-semibold text-gloss">Shellac takes the babysitting out of it.</p>
+      <p class="font-semibold text-mist">Shellac takes the babysitting out of it.</p>
     </div>
   </div>
 </section>
 
 {{- /* ---------- What it does ---------- */ -}}
 <section class="bg-paper">
-  <div class="wrap space-y-28 py-24 sm:space-y-40 sm:py-36">
+  <div class="wrap space-y-28 py-28 sm:space-y-40 sm:py-40">
 
     {{ partial "feature-row.html" (dict
       "eyebrow" "Machines"
@@ -98,7 +88,7 @@
     {{ partial "feature-row.html" (dict
       "eyebrow" "Chat view"
       "title" "Read it like a conversation."
-      "text" "Flip any Claude Code pane into a clean chat. Same agent, same terminal underneath, just easier to read. Flip back with <kbd class=\"rounded-md bg-garnet/[0.07] px-1.5 py-0.5 font-sans text-[0.85em] font-semibold text-garnet\">⌘/</kbd>."
+      "text" "Flip any Claude Code pane into a clean chat. Same agent, same terminal underneath, just easier to read. Flip back with <kbd class=\"key\">⌘/</kbd>."
       "points" (slice "Tool runs fold into one quiet line." "Paste a picture. Run a slash command." "Change the model or the effort from the line below.")
       "link" "/features/chat-view/" "linkText" "See the chat view"
       "shot" "mac-chat-s"
@@ -108,32 +98,30 @@
 </section>
 
 {{- /* ---------- Leave it to cure ---------- */ -}}
-<section class="relative isolate overflow-hidden bg-walnut-deep text-gloss">
-  <div class="absolute inset-0 -z-10" aria-hidden="true">
-    {{ partial "img.html" (dict "src" "images/photos/cure.jpg" "alt" "" "class" "h-full w-full object-cover" "sizes" "100vw" "widths" (slice 800 1536)) }}
-    <div class="absolute inset-0 bg-gradient-to-r from-walnut-deep via-walnut-deep/85 to-walnut-deep/20"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-walnut-deep/80 via-transparent to-walnut-deep/40"></div>
-  </div>
-  <div class="wrap py-28 sm:py-44">
-    <div class="max-w-xl">
-      <p class="eyebrow reveal text-maple">Keeps running</p>
-      <h2 class="display reveal mt-5 text-gloss">Leave it to cure.</h2>
-      <p class="lede reveal mt-6 text-gloss/80">Your terminals live on your machines, not in the app. Quit Shellac. Close the lid. Go to bed. Everything is still running when you come back, right where you left it.</p>
-      <p class="reveal mt-4 text-[17px] text-gloss/60">Your apprentices work late. You don't have to.</p>
-      <p class="reveal mt-8"><a class="link-arrow on-dark" href="/features/keeps-running/">How it keeps running</a></p>
+<section class="bg-night">
+  <div class="wrap py-28 sm:py-40">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="eyebrow reveal text-accent-light">Keeps running</p>
+      <h2 class="display reveal mt-4 text-mist">Leave it to cure.</h2>
+      <p class="lede reveal mx-auto mt-6 max-w-2xl text-ink-faint">Your terminals live on your machines, not in the app. Quit Shellac. Close the lid. Go to bed. Everything is still running when you come back, right where you left it.</p>
+      <p class="reveal mt-7"><a class="link-arrow on-dark text-[17px]" href="/features/keeps-running/">How it keeps running</a></p>
     </div>
+    <div class="reveal mt-16 overflow-hidden rounded-[2rem] sm:mt-20">
+      {{ partial "img.html" (dict "src" "images/photos/cure.jpg" "alt" "A freshly finished maple table in a woodshop at dusk, the tools hung up for the night" "class" "aspect-[16/9] w-full object-cover sm:aspect-[21/9]" "sizes" "(min-width: 1200px) 1120px, 94vw" "widths" (slice 800 1536)) }}
+    </div>
+    <p class="reveal mt-6 text-center text-[15px] text-ink-faint">Your apprentices work late. You don't have to.</p>
   </div>
 </section>
 
 <section class="bg-paper">
-  <div class="wrap space-y-28 py-24 sm:space-y-40 sm:py-36">
+  <div class="wrap space-y-28 py-28 sm:space-y-40 sm:py-40">
 
     {{ partial "feature-row.html" (dict
       "flip" true
       "eyebrow" "Projects and panes"
       "title" "Clean joinery."
       "text" "Group your work into projects and spaces. Split tabs into panes. Drag things where you want them. It all stays put, on every device."
-      "points" (slice "A project can hold spaces from different machines." "Split, zoom and drag panes. Nothing to memorize." "<kbd class=\"rounded-md bg-garnet/[0.07] px-1.5 py-0.5 font-sans text-[0.85em] font-semibold text-garnet\">⌘K</kbd> jumps anywhere.")
+      "points" (slice "A project can hold spaces from different machines." "Split, zoom and drag panes. Nothing to memorize." "<kbd class=\"key\">⌘K</kbd> jumps anywhere.")
       "link" "/features/projects-panes/" "linkText" "Projects, spaces, tabs and panes"
       "shot" "mac-light-s"
       "alt" "Shellac in its light theme, with three panes in one tab: an agent, a shell and a test run") }}
@@ -141,50 +129,52 @@
     {{- /* The phone and the tablet */ -}}
     <div>
       <div class="mx-auto max-w-3xl text-center">
-        <p class="eyebrow reveal text-amber-deep">iPhone and iPad</p>
-        <h2 class="display reveal mt-4 text-garnet">Dovetailed.</h2>
+        <p class="eyebrow reveal text-accent">iPhone and iPad</p>
+        <h2 class="display reveal mt-4 text-ink">Dovetailed.</h2>
         <p class="lede reveal mx-auto mt-6 max-w-2xl text-ink-soft">Shellac on iPhone and iPad is a real native app, not a web page in a costume. Same machines, same projects, same layout. Start on the Mac. Answer from the couch. Then put the phone down.</p>
       </div>
-      <div class="mt-14 grid grid-cols-3 items-end gap-4 sm:gap-10 lg:mx-auto lg:max-w-4xl">
-        <div class="reveal">{{ partial "img.html" (dict "src" "images/shots/iphone-spaces.png" "alt" "Shellac on iPhone: the list of spaces on every machine, grouped by project" "class" "shot" "sizes" "(min-width: 1024px) 270px, 30vw" "widths" (slice 240 480 804)) }}</div>
-        <div class="reveal sm:-translate-y-10" style="--reveal-delay:.1s">{{ partial "img.html" (dict "src" "images/shots/iphone-ask.png" "alt" "Shellac on iPhone: an agent asks to run a command, with an Answer button" "class" "shot" "sizes" "(min-width: 1024px) 270px, 30vw" "widths" (slice 240 480 804)) }}</div>
-        <div class="reveal" style="--reveal-delay:.2s">{{ partial "img.html" (dict "src" "images/shots/iphone-terminal.png" "alt" "Shellac on iPhone: a real terminal with a row of extra keys above the keyboard" "class" "shot" "sizes" "(min-width: 1024px) 270px, 30vw" "widths" (slice 240 480 804)) }}</div>
+      <div class="stage reveal mt-14 sm:px-16 sm:pt-20">
+        <div class="mx-auto grid max-w-3xl grid-cols-3 items-end gap-4 sm:gap-10">
+          <div>{{ partial "img.html" (dict "src" "images/shots/iphone-spaces.png" "alt" "Shellac on iPhone: the list of spaces on every machine, grouped by project" "class" "shot" "sizes" "(min-width: 1024px) 240px, 28vw" "widths" (slice 240 480 804)) }}</div>
+          <div class="sm:-translate-y-10">{{ partial "img.html" (dict "src" "images/shots/iphone-ask.png" "alt" "Shellac on iPhone: an agent asks to run a command, with an Answer button" "class" "shot" "sizes" "(min-width: 1024px) 240px, 28vw" "widths" (slice 240 480 804)) }}</div>
+          <div>{{ partial "img.html" (dict "src" "images/shots/iphone-terminal.png" "alt" "Shellac on iPhone: a real terminal with a row of extra keys above the keyboard" "class" "shot" "sizes" "(min-width: 1024px) 240px, 28vw" "widths" (slice 240 480 804)) }}</div>
+        </div>
       </div>
-      <div class="reveal mx-auto mt-10 grid max-w-4xl gap-x-10 gap-y-3 text-[17px] text-ink sm:grid-cols-3">
-        <p><strong class="text-garnet">Your machines, already there.</strong> The list comes through your own iCloud.</p>
-        <p><strong class="text-garnet">See who needs you.</strong> One list, the waiting ones on top.</p>
-        <p><strong class="text-garnet">A real terminal.</strong> Extra keys, pinch to resize, paste a picture.</p>
+      <div class="reveal mx-auto mt-12 grid max-w-4xl gap-x-12 gap-y-6 sm:grid-cols-3">
+        <p class="text-[17px] leading-relaxed text-ink-soft"><strong class="font-semibold text-ink">Your machines, already there.</strong> The list comes through your own iCloud.</p>
+        <p class="text-[17px] leading-relaxed text-ink-soft"><strong class="font-semibold text-ink">See who needs you.</strong> One list, the waiting ones on top.</p>
+        <p class="text-[17px] leading-relaxed text-ink-soft"><strong class="font-semibold text-ink">A real terminal.</strong> Extra keys, pinch to resize, paste a picture.</p>
       </div>
-      <p class="reveal mt-8 text-center"><a class="link-arrow" href="/features/iphone-ipad/">Shellac on iPhone and iPad</a></p>
+      <p class="reveal mt-10 text-center"><a class="link-arrow text-[17px]" href="/features/iphone-ipad/">Shellac on iPhone and iPad</a></p>
     </div>
 
   </div>
 </section>
 
 {{- /* ---------- Also in the box ---------- */ -}}
-<section class="surface-gloss border-y border-garnet/[0.06]">
-  <div class="wrap py-24 sm:py-32">
+<section class="bg-mist">
+  <div class="wrap py-28 sm:py-40">
     <div class="max-w-2xl">
-      <p class="eyebrow reveal text-amber-deep">Also in the box</p>
-      <h2 class="headline reveal mt-4 text-garnet">Small details are the product.</h2>
+      <p class="eyebrow reveal text-accent">Also in the box</p>
+      <h2 class="headline reveal mt-4 text-ink">Small details are the product.</h2>
       <p class="lede reveal mt-5 text-ink-soft">Nobody notices them until they're missing. So we sanded the parts nobody looks at.</p>
     </div>
     <div class="mt-14 grid gap-5 md:grid-cols-6">
-      <a href="/features/worktrees/" class="card reveal group overflow-hidden md:col-span-3">
-        <div class="p-8 pb-0">
-          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-maple/25 text-garnet">{{ partial "icon.html" (dict "name" "branch" "class" "h-6 w-6") }}</span>
-          <h3 class="title mt-5 text-garnet">A branch on its own bench.</h3>
+      <a href="/features/worktrees/" class="card-white reveal group overflow-hidden md:col-span-3">
+        <div class="p-8 pb-0 sm:p-10 sm:pb-0">
+          <span class="glyph">{{ partial "icon.html" (dict "name" "branch" "class" "h-7 w-7") }}</span>
+          <h3 class="title mt-4 text-ink">A branch on its own bench.</h3>
           <p class="mt-2 text-[17px] leading-relaxed text-ink-soft">Try something risky in its own folder and its own space. One step. The branch is never deleted behind your back.</p>
         </div>
-        <div class="mt-6 translate-y-3 px-8 transition-transform duration-500 group-hover:translate-y-1">{{ partial "img.html" (dict "src" "images/shots/mac-worktree-s.png" "alt" "The New Worktree sheet in Shellac" "class" "shot-soft" "sizes" "(min-width: 768px) 44vw, 90vw" "widths" (slice 480 800 1200)) }}</div>
+        <div class="mt-8 translate-y-3 px-8 transition-transform duration-500 group-hover:translate-y-1 sm:px-10">{{ partial "img.html" (dict "src" "images/shots/mac-worktree-s.png" "alt" "The New Worktree sheet in Shellac" "class" "shot-soft" "sizes" "(min-width: 768px) 44vw, 90vw" "widths" (slice 480 800 1200)) }}</div>
       </a>
-      <a href="/features/files-git/" class="card reveal group overflow-hidden md:col-span-3" style="--reveal-delay:.08s">
-        <div class="p-8 pb-0">
-          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-maple/25 text-garnet">{{ partial "icon.html" (dict "name" "folder" "class" "h-6 w-6") }}</span>
-          <h3 class="title mt-5 text-garnet">See what changed.</h3>
+      <a href="/features/files-git/" class="card-white reveal group overflow-hidden md:col-span-3" style="--reveal-delay:.08s">
+        <div class="p-8 pb-0 sm:p-10 sm:pb-0">
+          <span class="glyph">{{ partial "icon.html" (dict "name" "folder" "class" "h-7 w-7") }}</span>
+          <h3 class="title mt-4 text-ink">See what changed.</h3>
           <p class="mt-2 text-[17px] leading-relaxed text-ink-soft">Look through files and Git changes on any machine, even from your phone. Commit and push without leaving the window.</p>
         </div>
-        <div class="mt-6 translate-y-3 px-8 transition-transform duration-500 group-hover:translate-y-1">{{ partial "img.html" (dict "src" "images/shots/mac-git-s.png" "alt" "The Git panel in Shellac, with changed files, a diff and a commit box" "class" "shot-soft" "sizes" "(min-width: 768px) 44vw, 90vw" "widths" (slice 480 800 1200)) }}</div>
+        <div class="mt-8 translate-y-3 px-8 transition-transform duration-500 group-hover:translate-y-1 sm:px-10">{{ partial "img.html" (dict "src" "images/shots/mac-git-s.png" "alt" "The Git panel in Shellac, with changed files, a diff and a commit box" "class" "shot-soft" "sizes" "(min-width: 768px) 44vw, 90vw" "widths" (slice 480 800 1200)) }}</div>
       </a>
       {{- $small := slice
         (dict "icon" "slash" "t" "Slash commands" "d" "Type / in the chat for Claude Code's commands and your own skills.")
@@ -195,45 +185,45 @@
         (dict "icon" "refresh" "t" "Quiet updates" "d" "The Mac app updates itself. Herdr Core updates from Settings.")
       -}}
       {{- range $i, $c := $small }}
-      <div class="card reveal p-7 md:col-span-2" style="--reveal-delay:{{ mul (mod $i 3) 0.06 }}s">
-        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-maple/25 text-garnet">{{ partial "icon.html" (dict "name" $c.icon "class" "h-5 w-5") }}</span>
-        <h3 class="mt-4 text-[19px] font-semibold tracking-tight text-garnet">{{ $c.t }}</h3>
+      <div class="card-white reveal p-8 md:col-span-2" style="--reveal-delay:{{ mul (mod $i 3) 0.06 }}s">
+        <span class="glyph">{{ partial "icon.html" (dict "name" $c.icon "class" "h-6 w-6") }}</span>
+        <h3 class="mt-4 text-[19px] font-semibold tracking-tight text-ink">{{ $c.t }}</h3>
         <p class="mt-1.5 text-[16px] leading-relaxed text-ink-soft">{{ $c.d }}</p>
       </div>
       {{- end }}
     </div>
-    <p class="reveal mt-10 text-center"><a class="link-arrow" href="/features/">Every feature</a></p>
+    <p class="reveal mt-12 text-center"><a class="link-arrow text-[17px]" href="/features/">Every feature</a></p>
   </div>
 </section>
 
 {{- /* ---------- Herdr Core ---------- */ -}}
 <section class="bg-paper">
-  <div class="wrap grid items-center gap-14 py-24 sm:py-32 lg:grid-cols-2 lg:gap-20">
+  <div class="wrap grid items-center gap-14 py-28 sm:py-40 lg:grid-cols-2 lg:gap-20">
     <div>
-      <p class="eyebrow reveal text-amber-deep">A client for Herdr Core</p>
-      <h2 class="headline reveal mt-4 text-garnet">Works with the grain of Herdr Core.</h2>
+      <p class="eyebrow reveal text-accent">A client for Herdr Core</p>
+      <h2 class="headline reveal mt-4 text-ink">Works with the grain of Herdr Core.</h2>
       <p class="lede reveal mt-5 text-ink-soft">Shellac runs on Herdr Core, the open terminal runtime from the Herdr team. Core lives on each of your machines and keeps your terminals running. Shellac is the window you look through.</p>
-      <ul class="reveal mt-6 space-y-3 text-[17px] text-ink">
-        <li class="flex gap-3"><span class="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-maple/30 text-garnet">{{ partial "icon.html" (dict "name" "check" "class" "h-3 w-3" "stroke" 3) }}</span><span>Already on Herdr Core? Your terminals show up the moment you connect.</span></li>
-        <li class="flex gap-3"><span class="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-maple/30 text-garnet">{{ partial "icon.html" (dict "name" "check" "class" "h-3 w-3" "stroke" 3) }}</span><span>New to it? Shellac installs Core for you and keeps it up to date.</span></li>
-        <li class="flex gap-3"><span class="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-maple/30 text-garnet">{{ partial "icon.html" (dict "name" "check" "class" "h-3 w-3" "stroke" 3) }}</span><span>Nothing in between. Shellac talks to Core over your own SSH.</span></li>
+      <ul class="reveal mt-7 space-y-3 text-[17px] text-ink">
+        <li class="flex gap-3"><span class="tick">{{ partial "icon.html" (dict "name" "check" "class" "h-[18px] w-[18px]" "stroke" 2.2) }}</span><span>Already on Herdr Core? Your terminals show up the moment you connect.</span></li>
+        <li class="flex gap-3"><span class="tick">{{ partial "icon.html" (dict "name" "check" "class" "h-[18px] w-[18px]" "stroke" 2.2) }}</span><span>New to it? Shellac installs Core for you and keeps it up to date.</span></li>
+        <li class="flex gap-3"><span class="tick">{{ partial "icon.html" (dict "name" "check" "class" "h-[18px] w-[18px]" "stroke" 2.2) }}</span><span>Nothing in between. Shellac talks to Core over your own SSH.</span></li>
       </ul>
-      <p class="reveal mt-7"><a class="link-arrow" href="/herdr-core/">Shellac and Herdr Core</a></p>
+      <p class="reveal mt-8"><a class="link-arrow text-[17px]" href="/herdr-core/">Shellac and Herdr Core</a></p>
     </div>
     {{ partial "core-diagram.html" . }}
   </div>
 </section>
 
 {{- /* ---------- What it isn't ---------- */ -}}
-<section class="surface-walnut grain">
-  <div class="wrap py-24 sm:py-32">
+<section class="bg-night">
+  <div class="wrap py-28 sm:py-40">
     <div class="grid gap-12 lg:grid-cols-12">
       <div class="lg:col-span-5">
-        <p class="eyebrow reveal text-maple">Saying no</p>
-        <h2 class="headline reveal mt-4 text-gloss">What Shellac isn't.</h2>
-        <p class="lede reveal mt-5 text-gloss/70">A tool that does everything does nothing well. Here's what we left out, on purpose.</p>
+        <p class="eyebrow reveal text-accent-light">Saying no</p>
+        <h2 class="headline reveal mt-4 text-mist">What Shellac isn't.</h2>
+        <p class="lede reveal mt-5 text-ink-faint">A tool that does everything does nothing well. Here's what we left out, on purpose.</p>
       </div>
-      <dl class="reveal divide-y divide-gloss/10 text-[19px] lg:col-span-7" style="--reveal-delay:.1s">
+      <dl class="reveal divide-y divide-white/10 border-y border-white/10 text-[19px] lg:col-span-7" style="--reveal-delay:.1s">
         {{- range (slice
           (slice "It isn't an editor." "Keep the one you love.")
           (slice "It isn't an agent." "It's the workshop your agents work in. There is no AI in Shellac.")
@@ -242,8 +232,8 @@
           (slice "It isn't for Windows or Linux desktops." "Mac, iPhone and iPad. The machines you connect to can run Linux.")
           (slice "It isn't a subscription." "It's free.")) }}
         <div class="flex flex-col gap-1 py-5 sm:flex-row sm:gap-6">
-          <dt class="font-semibold text-gloss sm:w-1/2">{{ index . 0 }}</dt>
-          <dd class="text-gloss/65 sm:w-1/2">{{ index . 1 }}</dd>
+          <dt class="font-semibold text-mist sm:w-1/2">{{ index . 0 }}</dt>
+          <dd class="text-ink-faint sm:w-1/2">{{ index . 1 }}</dd>
         </div>
         {{- end }}
       </dl>
@@ -253,21 +243,21 @@
 
 {{- /* ---------- Why it's free, and Harbor ---------- */ -}}
 <section class="bg-paper">
-  <div class="wrap py-24 sm:py-32">
+  <div class="wrap py-28 sm:py-40">
     <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-      <div class="reveal overflow-hidden rounded-[2rem] shadow-[0_30px_70px_-30px_rgb(54_2_1/0.5)]">
+      <div class="reveal overflow-hidden rounded-[2rem]">
         {{ partial "img.html" (dict "src" "images/photos/brush.jpg" "alt" "A hand brushes a glossy coat of amber shellac onto a pale maple board" "class" "h-full w-full object-cover" "sizes" "(min-width: 1024px) 46vw, 94vw" "widths" (slice 640 1024 1536)) }}
       </div>
       <div>
-        <p class="eyebrow reveal text-amber-deep">The price</p>
-        <h2 class="headline reveal mt-4 text-garnet">Why is it free?</h2>
+        <p class="eyebrow reveal text-accent">The price</p>
+        <h2 class="headline reveal mt-4 text-ink">Why is it free?</h2>
         <div class="reveal mt-6 space-y-4 text-[19px] leading-relaxed text-ink-soft">
           <p>Because we wanted it to exist, and we didn't want it to be a business.</p>
           <p>We made Shellac for ourselves, carefully. We run a lot of agents on a lot of machines, and nothing felt right. So we made the tool we wanted.</p>
-          <p>We could charge for it. We'd rather not. We already have a business. It's called <a class="font-semibold text-ruby underline decoration-ruby/30 underline-offset-4 hover:decoration-ruby" href="{{ partial "harbor-url.html" "home-why-free" }}">Harbor</a>, and it pays for this.</p>
-          <p class="font-semibold text-garnet">No trial. No license key. Nothing to buy.</p>
+          <p>We could charge for it. We'd rather not. We already have a business. It's called <a class="link" href="{{ partial "harbor-url.html" "home-why-free" }}">Harbor</a>, and it pays for this.</p>
+          <p class="font-semibold text-ink">No trial. No license key. Nothing to buy.</p>
         </div>
-        <p class="reveal mt-7"><a class="link-arrow" href="/why/">Read the letter</a></p>
+        <p class="reveal mt-8"><a class="link-arrow text-[17px]" href="/why/">Read the letter</a></p>
       </div>
     </div>
 
@@ -276,12 +266,11 @@
 </section>
 
 {{- /* ---------- Questions ---------- */ -}}
-<section class="surface-gloss border-t border-garnet/[0.06]">
-  <div class="wrap-narrow py-24 sm:py-32">
-    <p class="eyebrow reveal text-center text-amber-deep">Questions</p>
-    <h2 class="headline reveal mt-4 text-center text-garnet">Fair questions.</h2>
+<section class="bg-mist">
+  <div class="wrap-narrow py-28 sm:py-40">
+    <h2 class="headline reveal text-center text-ink">Fair questions.</h2>
     <div class="reveal mt-12">{{ partial "faq.html" .Params.faq }}</div>
-    <p class="reveal mt-10 text-center text-[17px] text-ink-soft">Something else? <a class="font-semibold text-ruby underline decoration-ruby/30 underline-offset-4" href="/help/">The help pages</a> go deeper, or <a class="font-semibold text-ruby underline decoration-ruby/30 underline-offset-4" href="/contact/">write to us</a>. We read every email.</p>
+    <p class="reveal mt-10 text-center text-[17px] text-ink-soft">Something else? <a class="link" href="/help/">The help pages</a> go deeper, or <a class="link" href="/contact/">write to us</a>. We read every email.</p>
   </div>
 </section>
 

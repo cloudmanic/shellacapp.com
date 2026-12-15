@@ -8,12 +8,12 @@
   The last block of a page: one more quiet ask to download. Call it with a dict that can
   hold "title", "text" and "spot".
 */ -}}
-<section class="relative overflow-hidden surface-maple grain">
-  <div class="wrap relative py-24 text-center sm:py-32">
+<section class="bg-paper">
+  <div class="wrap py-28 text-center sm:py-40">
     {{ partial "img.html" (dict "src" "images/icon.png" "alt" "The Shellac icon: a shell prompt poured in garnet shellac on honey maple" "class" "app-icon reveal mx-auto h-24 w-24 sm:h-28 sm:w-28" "widths" (slice 224 448) "sizes" "112px") }}
-    <h2 class="headline reveal mx-auto mt-8 max-w-3xl text-garnet">{{ .title | default "Polished. Persistent. Yours." }}</h2>
-    <p class="lede reveal mx-auto mt-5 max-w-xl text-garnet/75">{{ .text | default "Every terminal and agent, on every machine, in one calm window. Free, with no account." }}</p>
+    <h2 class="headline reveal mx-auto mt-8 max-w-3xl text-ink">{{ .title | default "Polished. Persistent. Yours." }}</h2>
+    <p class="lede reveal mx-auto mt-5 max-w-xl text-ink-soft">{{ .text | default "Every terminal and agent, on every machine, in one calm window. Free, with no account." }}</p>
     <div class="reveal mt-9">{{ partial "buttons.html" (dict "spot" (.spot | default "close")) }}</div>
-    <p class="reveal mt-5 text-[14px] text-garnet/60">Free. Needs macOS {{ site.Params.minMacOS }} or later and Herdr Core. Shellac can install Core for you.</p>
+    <p class="reveal mt-5 text-[14px] text-ink-faint">Free. Needs macOS {{ site.Params.minMacOS }} or later and Herdr Core. Shellac can install Core for you.</p>
   </div>
 </section>
