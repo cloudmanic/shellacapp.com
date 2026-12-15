@@ -35,7 +35,7 @@ rows:
     shellac: "Mac, macOS 14 or later"
     them: "Mac only"
   - what: "Phone"
-    shellac: "iPhone and iPad. In App Store review, out shortly."
+    shellac: "iPhone and iPad, on the App Store."
     them: "Its changelog lists Conductor for iOS"
   - what: "Where agents run"
     shellac: "On any machine with Herdr Core, reached over SSH"

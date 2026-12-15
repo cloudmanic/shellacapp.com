@@ -40,7 +40,7 @@ rows:
     shellac: "macOS 14 or later"
     them: "macOS 14 or later, Apple silicon"
   - what: "iPhone"
-    shellac: "iPhone and iPad. In App Store review, out shortly."
+    shellac: "iPhone and iPad, on the App Store."
     them: "iPhone app in beta on TestFlight"
   - what: "Terminal engine"
     shellac: "SwiftTerm"

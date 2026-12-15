@@ -90,7 +90,7 @@ Good for: people who run agents on several kinds of machines and like to build t
 
 Ours. It is a native Mac app, and a client for Herdr Core, so the terminals live on your machines and keep running when the app is closed. It groups them into projects and spaces, shows each agent as working, waiting or done, and sends a Mac notification when one needs you. It can flip a Claude Code pane into [a clean chat](/features/chat-view/). It reaches any machine over SSH. Free and open source, no account.
 
-The limits, plainly: it needs Herdr Core on each machine, though it installs it for you. The chat view reads Claude Code only, for now. The iPhone and iPad app is in App Store review. It is Mac only on the desktop. And it is not a general terminal replacement: you would not open Shellac to run one quick command.
+The limits, plainly: it needs Herdr Core on each machine, though it installs it for you. The chat view reads Claude Code only, for now. It is Mac only on the desktop. And it is not a general terminal replacement: you would not open Shellac to run one quick command.
 
 Good for: people with several agents on several machines who want one calm window and don't want to build it themselves.
 

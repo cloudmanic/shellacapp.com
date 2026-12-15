@@ -20,7 +20,7 @@ You need a Mac with macOS 14 or later. Everything else on this list depends on h
 ## For the iPhone and iPad app
 
 - **iOS 17 or iPadOS 17, or later.**
-- The app is in App Store review now and will be out shortly. See [Set up your iPhone or iPad](/help/set-up-iphone/).
+- Get it free on the [App Store](https://apps.apple.com/app/id6846345030). See [Set up your iPhone or iPad](/help/set-up-iphone/).
 - A machine for the app to connect to. An iPhone cannot run agents itself. It connects to your Mac or to another machine.
 
 ## For a machine you connect to

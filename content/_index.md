@@ -19,7 +19,7 @@ faq:
   - q: "Does my code go through your servers?"
     a: "No. Shellac talks straight to your machines over SSH. There is no account and no tracking. Your machine list syncs through your own iCloud."
   - q: "Is there an iPhone app?"
-    a: "Yes, for iPhone and iPad. It is with Apple for App Store review and will be out shortly. It will be free too."
+    a: "Yes, for iPhone and iPad. It is free on the [App Store](https://apps.apple.com/app/id6846345030)."
   - q: "How is this different from Herdr's own app?"
     a: "Both are clients for Herdr Core, and you can use both on the same machines. Herdr's app runs on more platforms and is built to be reshaped. Shellac is the native Apple one, with projects across machines, a chat view, worktrees and Git built in. [The full comparison](/compare/herdr/)."
   - q: "Windows? Linux?"

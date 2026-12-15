@@ -40,7 +40,7 @@ rows:
     shellac: "Mac, macOS 14 or later"
     them: "macOS (Apple silicon and Intel), Windows and Linux"
   - what: "Phone"
-    shellac: "iPhone and iPad. In App Store review, out shortly."
+    shellac: "iPhone and iPad, on the App Store."
     them: "Companion apps for iOS and Android"
   - what: "Other machines"
     shellac: "Any machine you reach over SSH, through Herdr Core"

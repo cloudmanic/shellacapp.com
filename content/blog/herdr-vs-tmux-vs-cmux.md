@@ -117,7 +117,7 @@ You can also mix. tmux inside any of them works fine, though once something else
 
 We make Shellac, so here is where it sits, without the sales pitch.
 
-Shellac is not a fourth thing in that table. It is a **client for Herdr Core**: a native Mac app, with an iPhone and iPad app in App Store review, that connects to Core on each of your machines over SSH. Core keeps the terminals running. Shellac is the window you look through. If a machine has no Core, Shellac installs it.
+Shellac is not a fourth thing in that table. It is a **client for Herdr Core**: a native Mac app, with an iPhone and iPad app, that connects to Core on each of your machines over SSH. Core keeps the terminals running. Shellac is the window you look through. If a machine has no Core, Shellac installs it.
 
 Herdr's own app and Shellac sit on the same runtime and make different choices. Herdr runs on Windows, Linux and Android, and is built to be reshaped. Shellac is Mac, iPhone and iPad only, and comes with opinions: projects and spaces in a sidebar, [a chat view for Claude Code](/features/chat-view/), [worktrees in one step](/features/worktrees/), files and Git changes in a side panel, and Mac notifications when an agent needs you.
 

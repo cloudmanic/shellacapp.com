@@ -19,7 +19,7 @@ faq:
   - q: "Does my computer have to stay on?"
     a: "Yes, for every method except Anthropic's cloud sessions. The agent runs on your machine, so the machine has to be awake and reachable."
   - q: "Is there a Shellac app for iPhone and iPad?"
-    a: "Yes. It is with Apple for App Store review and will be out shortly. It is free. The Mac app is ready now."
+    a: "Yes. It is free on the [App Store](https://apps.apple.com/app/id6846345030)."
 ---
 
 Claude Code does not run on your phone. It runs on a computer, and the phone looks in.
@@ -107,7 +107,6 @@ Two things make it good on a small screen. The [chat view](/features/chat-view/)
 
 What to know, plainly:
 
-- The iPhone and iPad app is with Apple for App Store review. It will be out shortly. The Mac app is ready now.
 - Each machine needs [Herdr Core](/herdr-core/). Shellac installs it for you.
 - The chat view reads Claude Code only, for now. Other agents show as terminals.
 - The phone does not send push alerts yet. It shows who needs you when you open the app.
@@ -134,7 +133,7 @@ It is free.
 
 **You don't want to touch SSH or a VPN.** Happy.
 
-**You run several agents on several machines and you want to read them, not squint at them.** Shellac, once the iPhone app is out. Start with [the Mac app](/download/) today and the phone will know your machines the day it lands.
+**You run several agents on several machines and you want to read them, not squint at them.** Shellac. Get it on the [App Store](https://apps.apple.com/app/id6846345030). If you use [the Mac app](/download/) too, the phone already knows your machines.
 
 ## One last thing
 

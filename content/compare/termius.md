@@ -61,7 +61,7 @@ faq:
   - q: "Can I use Termius for Claude Code on my phone?"
     a: "Yes. You SSH in and run it, usually inside tmux so it survives a dropped line. Shellac does the same job with a native app, a chat view and no tmux."
   - q: "Is there a free Termius alternative for iPhone?"
-    a: "Shellac for iPhone and iPad is free. It is in App Store review and will be out shortly. It is built for terminals and agents on your own machines, not for general SSH."
+    a: "Shellac for iPhone and iPad is free. Get it on the [App Store](https://apps.apple.com/app/id6846345030). It is built for terminals and agents on your own machines, not for general SSH."
   - q: "Does Shellac sync my hosts like Termius?"
     a: "Yes, through your own iCloud account. A machine you add on the Mac shows up on the iPhone and iPad. There is no Shellac account and no charge."
 ---

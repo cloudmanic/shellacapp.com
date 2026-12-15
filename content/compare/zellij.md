@@ -55,7 +55,7 @@ rows:
     shellac: "Mac notifications"
     them: "Desktop notifications"
   - what: "On a phone"
-    shellac: "A native iPhone and iPad app. In App Store review, out shortly."
+    shellac: "A native iPhone and iPad app, on the App Store."
     them: "A web client you open in a browser"
   - what: "Chat view for Claude Code"
     shellac: "Yes"

@@ -10,7 +10,7 @@ group: "iPhone and iPad"
 weight: 10
 ---
 
-Shellac for iPhone and iPad is in App Store review now. It will be out shortly. When it is, you install it from the App Store and your machines show up through iCloud.
+Install Shellac free from the [App Store](https://apps.apple.com/app/id6846345030). If you use the Mac app, your machines show up through iCloud.
 
 ## What you need
 

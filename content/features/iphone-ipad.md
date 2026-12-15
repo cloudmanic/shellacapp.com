@@ -45,8 +45,8 @@ blocks:
     title: "Files and Git, too"
     text: "Look through a repo and its changes on any machine from the phone. Reading a diff on the train is oddly pleasant."
 faq:
-  - q: "When can I get the iPhone app?"
-    a: "It is with Apple for App Store review and will be out shortly. It will be free."
+  - q: "Where do I get the iPhone app?"
+    a: "It is on the [App Store](https://apps.apple.com/app/id6846345030), and it is free."
   - q: "Do I need the Mac app to use the iPhone app?"
     a: "No. You can add a machine on the phone with its address, your user name and, once, a password. Using both is nicer, because the list syncs."
   - q: "Does the phone get push alerts when an agent needs me?"

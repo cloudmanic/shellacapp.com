@@ -51,7 +51,7 @@ rows:
     shellac: "Yes. They live in Herdr Core on each machine."
     them: "Check their site"
   - what: "Phone"
-    shellac: "iPhone and iPad. In App Store review, out shortly."
+    shellac: "iPhone and iPad, on the App Store."
     them: "Check their site"
   - what: "Teams"
     shellac: "Made for one person and their machines"

@@ -39,7 +39,7 @@ rows:
     shellac: "macOS 14 or later"
     them: "macOS 15 or later"
   - what: "iPhone and iPad"
-    shellac: "iOS 17 or later. In App Store review, out shortly."
+    shellac: "iOS 17 or later, on the App Store."
     them: "iOS 26 or later"
   - what: "Windows, Linux, Android"
     shellac: "No"

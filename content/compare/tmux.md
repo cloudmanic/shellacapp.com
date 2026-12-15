@@ -53,7 +53,7 @@ rows:
     shellac: "On the Mac, when an agent needs you or finishes"
     them: "None of its own"
   - what: "On a phone"
-    shellac: "A native iPhone and iPad app. In App Store review, out shortly."
+    shellac: "A native iPhone and iPad app, on the App Store."
     them: "A separate SSH app, plus a way to reach the machine"
   - what: "Chat view for Claude Code"
     shellac: "Yes"
