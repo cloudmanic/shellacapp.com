@@ -49,6 +49,10 @@ A line near the box shows the model, the effort, the git branch and how full the
 
 Paste a picture with <kbd>⌘</kbd><kbd>V</kbd>, drop one on the chat, or press **Add a Picture**. See [Paste a picture](/help/paste-a-picture/).
 
+## Answer buttons
+
+On the Mac, Claude Code can show buttons above the message box, such as **Merge**, or **Yes** and **No**. Press one to send that answer. See [Answer buttons and the Shellac skill](/help/answer-buttons/).
+
 ## When the agent asks for permission
 
 The chat view cannot answer permission questions yet. A banner shows the question. Press **Answer in Terminal** on the Mac, or **Answer** on the phone, and answer there. Then press <kbd>⌘</kbd><kbd>/</kbd> to come back.

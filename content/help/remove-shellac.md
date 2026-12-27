@@ -46,6 +46,7 @@ Delete the `~/.shellac` folder to remove them all. If this Mac is also one of yo
 - **The Shellac key**, as one line in `~/.ssh/authorized_keys`. Delete that line to shut the door.
 - **`~/.shellac/worktrees`**, the checkouts of any [worktrees](/help/worktrees/) you made. These can hold work that is not committed. Check them before you delete them.
 - **`~/.shellac/links`**, a small list of the machine names Shellac added for [machine to machine links](/help/machine-to-machine-links/).
+- **The Shellac skill**, if you installed it: the folder `~/.claude/skills/shellac` and the file `~/.claude/rules/shellac.md`. See [how to remove it](/help/answer-buttons/#remove-it).
 
 ## What is left in iCloud
 
